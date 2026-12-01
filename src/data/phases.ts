@@ -8,7 +8,7 @@ export interface PhaseEntry {
 }
 
 /**
- * Real ORCAS build progress from the vault (Phases.md, the simulation README), as of 2026-11-03.
+ * Real ORCAS build progress from the vault (Phases.md, the simulation README), as of 2026-12-01.
  * P4, P5 and P7 are "now": each has shipped work and named work still to come.
  */
 export const ORCAS_PHASES: PhaseEntry[] = [
@@ -57,7 +57,7 @@ export const ORCAS_PHASES: PhaseEntry[] = [
     id: 'P7',
     title: 'Solar System',
     description:
-      "The planets with real mission maps and IAU rotation, Saturn's rings, the Lagrange points and the 19 major moons. Spacecraft are next.",
+      "The planets with real mission maps and IAU rotation, Saturn's rings, the Lagrange points, the 19 major moons and 25 spacecraft beyond Earth orbit from JPL Horizons, with a zoom out past Voyager. 3D models of the famous spacecraft are next.",
     status: 'now',
   },
 ];

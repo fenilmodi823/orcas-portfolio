@@ -14,14 +14,9 @@ const { group } = Astro.props;
     <p class="skill-hint">{group.hint}</p>
   </div>
   <ul class="skill-list">
-    {group.items.map(([name, level]) => (
+    {group.items.map((name) => (
       <li class="skill-item">
         <span class="skill-name">{name}</span>
-        <span class="skill-bars mono" aria-label={`Proficiency: ${level} out of 5`}>
-          {Array.from({ length: 5 }, (_, i) => (
-            <i class:list={['bar', { fill: i < level }]} />
-          ))}
-        </span>
       </li>
     ))}
   </ul>
@@ -69,22 +64,5 @@ const { group } = Astro.props;
   }
   .skill-name {
     font-size: 13px;
-  }
-  .skill-bars {
-    display: flex;
-    gap: 3px;
-    align-items: center;
-    flex: none;
-  }
-  .bar {
-    width: 6px;
-    height: 10px;
-    border-radius: 2px;
-    background: rgba(232, 237, 247, 0.1);
-    display: inline-block;
-  }
-  .bar.fill {
-    background: var(--cyan);
-    opacity: 0.85;
   }
 </style>

@@ -107,8 +107,9 @@ ingestion with legacy TLE adapter, the planets and their major moons, and a gold
 test of the 2009 Iridium 33 / Cosmos 2251 historical reconstruction. The object
 classifier was built and is retired (above).
 
-**Roadmap:** the Kessler debris swarm, scheduled ingestion and screening, 3D satellite
-models, spacecraft in the Solar System view, and the galactic scale.
+**Roadmap:** the Kessler debris swarm, scheduled ingestion and screening, 3D models of
+satellites and spacecraft, and the galactic scale. The 25 spacecraft beyond Earth orbit
+joined the Solar System view in November 2026.
 
 **Honest scope note:** the simulation on this page is the real application, published
 as a static site: the public catalogue and the latest screening run, baked and refreshed

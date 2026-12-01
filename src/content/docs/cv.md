@@ -3,197 +3,197 @@ kind: Curriculum vitae
 title: "Fenil Modi — Curriculum Vitae"
 ---
 
-Ahmedabad, Gujarat, India · [fenilmmodi@gmail.com](mailto:fenilmmodi@gmail.com) ·
+Ahmedabad, India · [fenilmmodi@gmail.com](mailto:fenilmmodi@gmail.com) ·
 [linkedin.com/in/fenilmodi823](https://www.linkedin.com/in/fenilmodi823/) ·
 [github.com/fenilmodi823](https://github.com/fenilmodi823)
 
-## Research interests
+## Profile
 
-Orbital data analysis and space situational awareness; probabilistic conjunction assessment,
-covariance fusion and uncertainty quantification; large-scale scientific data processing and
-reproducible analysis pipelines; statistical evaluation of randomness and cryptographic
-primitives; scientific data visualisation.
+Computer Engineering graduate (B.Tech, 2026) who builds tested Python and Node.js backends,
+scientific computing pipelines and real-time 3D web applications. Lead engineer of **ORCAS**, an
+orbital risk and conjunction assessment system whose collision-probability engine matches NASA
+CARA on all 12 published benchmark cases, and first author of an IEEE-published paper on
+space-debris collision risk. Interested in space situational awareness, simulation and
+large-scale scientific data. Available immediately, and open to work anywhere in the world where
+relocation support or time to relocate is provided.
 
 ## Education
 
-**Silver Oak University** — Ahmedabad, Gujarat
-*Bachelor of Technology in Computer Engineering* · Aug 2022 – Aug 2026
+**Silver Oak University** — Ahmedabad, India
+*Bachelor of Technology, Computer Engineering — CGPA 7.62/10* · Aug 2022 – Aug 2026
 
-- Status: all coursework and examinations completed August 2026; degree conferral pending.
-- Relevant coursework: Statistical Methods, Machine Learning, Artificial Intelligence, Data
-  Structures & Algorithms, Cryptography, Computer Networks, Database Management Systems,
+- **Status:** all coursework and examinations completed in August 2026; degree conferral pending.
+- **Relevant coursework:** Data Structures & Algorithms, Database Management Systems, Computer
+  Networks, Machine Learning, Artificial Intelligence, Cryptography, Statistical Methods,
   Scientific Computing.
-- Self-directed study: orbital mechanics (two-body dynamics, Keplerian elements, SGP4/SDP4
-  propagation), numerical methods, probabilistic modelling and Bayesian inference (in progress).
-- Final-year work: probabilistic conjunction assessment under positional uncertainty — basis of
-  the published ICSSIT 2026 paper.
+- **Self-directed study:** orbital mechanics (two-body dynamics, Keplerian elements, SGP4/SDP4
+  propagation), numerical methods, and probabilistic modelling.
+- **Final-year work:** probabilistic conjunction assessment under positional uncertainty — the
+  basis of the IEEE-published ICSSIT 2026 paper below.
 
 ## Publications
 
-**Probabilistic Space Debris Conjunction Assessment using Machine Learning and Covariance
-Intersection Analysis**
-F. M. Modi, S. V. Khara, G. D. Tivari, J. Patel, P. Patel, G. Kumawat
-*2026 7th International Conference on Smart Systems and Inventive Technology (ICSSIT)*,
-pp. 1957–1962. Paper ID 1849. Technically sponsored by the IEEE Systems, Man and
-Cybernetics Society. **Published in IEEE Xplore**; presented online 28–30 July 2026.
+**Modi, F. M.**, Khara, S. V., Tivari, G. D., Patel, J., Patel, P., & Kumawat, G. (2026).
+*Probabilistic Space Debris Conjunction Assessment Using Machine Learning and Covariance
+Intersection Analysis.* In *Proceedings of the 7th International Conference on Smart Systems and
+Inventive Technology (ICSSIT 2026)*, pp. 1957–1962. IEEE; technically sponsored by the IEEE
+Systems, Man and Cybernetics Society.
 DOI: [10.1109/ICSSIT69151.2026.11656410](https://doi.org/10.1109/ICSSIT69151.2026.11656410)
 
-*Contribution (first author):* led the study design and analysis — fusing state estimates of
-unknown cross-correlation via covariance intersection and applying machine learning to
-conjunction screening, showing through B-plane projection of 3σ covariance ellipses that a
-nominal miss distance can remain statistically consistent with collision. Validated against the
-Iridium 33 / Cosmos 2251 event.
+- **Contribution (first author):** designed and implemented the complete system — the SGP4
+  propagation engine, the covariance-intersection pipeline, the B-plane projection and
+  collision-probability computation, the Random Forest classifier and the WebGL visualisation
+  layer — and produced the time-decoupled 2009 Iridium 33 / Cosmos 2251 reconstruction that
+  validates it.
+- **Thesis:** a predicted miss can still be a collision, so conjunction assessment is treated as a
+  probability question rather than a miss-distance question.
+- Accepted 24 June 2026 after peer review; indexed on IEEE Xplore (document 11656410).
 
 ## Conference presentations
 
-*Probabilistic Space Debris Conjunction Assessment using Machine Learning and Covariance
-Intersection Analysis.* Oral presentation delivered by F. M. Modi on behalf of all authors,
-ICSSIT 2026, 28–30 July 2026 (online).
+*Probabilistic Space Debris Conjunction Assessment Using Machine Learning and Covariance
+Intersection Analysis.* Oral presentation delivered by F. M. Modi on behalf of all six authors,
+ICSSIT 2026, 28 July 2026 (online).
 
-## Research experience
+## Research & engineering experience
 
 ### ORCAS — Orbital Risk and Conjunction Assessment System — Jan 2024 to present
 
-#### Team Lead & Lead Analyst, Silver Oak University
+#### Team Lead & Lead Backend Engineer, Silver Oak University
 
-- Cut catalogue preparation from a manual multi-hour task to a single automated pass, as
-  measured by end-to-end runtime over a ∼10,000-object TLE catalogue, by building a Python
-  ingestion pipeline validating checksums, resolving epoch drift and de-duplicating records.
-- Characterised the tracked-object population by orbital regime, as measured by element
-  distributions across LEO/MEO/GEO and inclination bands, by performing exploratory data
-  analysis on the cleaned catalogue.
-- Narrowed the conjunction search space ahead of expensive computation, as measured by candidate
-  object pairs surviving a single broad-phase pass, by implementing spatial-hash screening over
-  a `scipy.spatial.cKDTree`.
-- Replaced point estimates with a validated probability of collision, as measured by matching
-  NASA's own conjunction-assessment reference implementation on 12 of 12 published benchmark
-  cases, by computing P_c via exact 2D quadrature over the B-plane rather than an asymptotic
-  approximation.
-- Validated propagator correctness against independent reference outputs, as measured by
-  position residuals against published reference ephemerides over a multi-day horizon, by
-  cross-validating the SGP4 implementation during the system's post-publication rebuild.
-- Coordinated a six-member research team — the co-author group of the ICSSIT 2026 paper —
-  keeping work reproducible, as measured by a golden-file regression test that reproduces the
-  2009 historical reconstruction from versioned code on every run, through Git-based code
-  review and parameterised analysis notebooks.
-- Stack: Python, SGP4/Skyfield, NumPy, SciPy, Pandas, Scikit-learn, FastAPI, React.
+**Collision probability and validation**
 
-### Quantum-Enhanced AES Encryption using Quantum Random Walks — Aug 2023 to Dec 2023
+- Matched NASA CARA's reference implementation on **12/12** published collision-probability
+  cases (worst relative difference 1.1 × 10⁻⁴) with an exact 2D-quadrature P_c engine, held in
+  place by golden-file tests.
+- Reconstructed the 2009 Iridium 33 / Cosmos 2251 collision from the last element sets published
+  *before* the event: closest approach at 16:55:59.796 UTC with a **698.0 m** predicted miss at
+  11.647 km/s, inside the window of CelesTrak SOCRATES's last pre-event report (584 m).
+- Showed the screener rediscovers that encounter blind, given only a two-hour window and no named
+  pair.
+- Reported a *maximum* collision probability for public-catalogue objects, which carry no
+  covariance, rather than a probability built on an invented one — the approach used by
+  SOCRATES and Alfano (2005).
 
-#### Independent Research Project, Silver Oak University
+**Catalogue-scale screening and backend**
 
-- Determined whether quantum-derived keys outperform pseudo-random streams, as measured by pass
-  rates across the 15 statistical tests of NIST SP 800-22, by designing a controlled comparison
-  over matched-length key sets.
-- Characterised diffusion behaviour with stated significance levels, as measured by χ²
-  goodness-of-fit and avalanche-effect distributions, by implementing entropy and
-  bit-correlation analysis in NumPy/SciPy.
-- Made the study independently repeatable, as measured by full regeneration of results from a
-  documented seed and parameter set, by recording experimental methodology and data-collection
-  procedure alongside the code.
-- Stack: Python, Qiskit, NumPy, SciPy, Matplotlib.
+- Screened the full **32,407-object** catalogue for close approaches with vectorised SGP4
+  propagation and a KD-tree pair search, storing a maximum collision probability for every
+  encounter under 5 km.
+- Built a strictly layered FastAPI backend (layering enforced by a test) on async SQLAlchemy +
+  PostgreSQL with Alembic migrations, health checks and cached, versioned REST endpoints.
+- Wrote fault-tolerant ingestion workers for CelesTrak and Space-Track: idempotent writes enforced
+  by a unique index, malformed records rejected at validation, and unsupported objects counted
+  rather than silently dropped.
+- Reached **195 passing tests at 99% coverage** with pytest and GitHub Actions CI, and kept the
+  suite green through a migration to Python 3.15.
+- Found and documented bugs in widely used libraries by running them against each other: a polar
+  error in a geodetic conversion, a cross-language identity mismatch, and invalid Alpha-5
+  designators from python-sgp4.
+
+**Real-time 3D simulation**
+
+- Built a public 3D simulation of Earth orbit and the Solar System in React Three Fiber, three.js
+  and GLSL: the planets from JPL DE421, 19 major moons and 25 spacecraft from JPL Horizons with
+  Hermite (SPK type 13) interpolation, and Saturn's rings lit from Cassini measurements.
+- Audited the interface against Apple's Human Interface Guidelines and WCAG 2.2 and fixed it to
+  **Lighthouse accessibility 100**; deployed as a static site on Vercel, linked from this site.
+- Containerised the stack with Docker Compose and cut images from 4.34 GB to 1.05 GB (backend) and
+  from 2.32 GB to 1.06 GB (frontend).
+
+**Machine learning and team**
+
+- Evaluated an object-type Random Forest with a launch-grouped split, exposed data leakage
+  (accuracy fell from 0.99 to 0.76) and retired the model from the product rather than ship an
+  inflated score.
+- Led the six-member team (the co-authors of the ICSSIT paper) through Git-based code review.
+- Stack: Python, FastAPI, PostgreSQL, SQLAlchemy, NumPy, SciPy, scikit-learn, SGP4, React,
+  TypeScript, three.js, GLSL, Docker.
 
 ## Professional experience
 
-### Hubbl — Technology Community Platform — Jul 2026 to present
+### Hubbl — Technology Community Platform — Jul 2026 to Aug 2026
 
-#### Lead Backend & Data Engineer, Full-time
+#### Full-Stack Developer
 
-- Defined the backend and data architecture at platform inception — service boundaries, data
-  contracts and the relational schema underpinning all community, event and speaker records —
-  as measured by 8+ core backend services, for a platform consolidating four regional technology
-  user groups (Gujarat Tableau, Gujarat Databricks, Ahmedabad Tableau, India AI + Tableau) into
-  one ecosystem.
-- Turned fragmented per-group records into one queryable dataset, as measured by four previously
-  separate user-group datasets normalised into a single PostgreSQL schema, by designing the data
-  model and building the ingestion path with Prisma and Zod-validated contracts.
-- Kept community and event data current without manual entry, as measured by
-  mail-synchronisation and event-scraping jobs running unattended on schedule, by building
-  Node-based background workers against IMAP inboxes and external community sources.
-- Made privileged actions traceable across the platform, as measured by an audit log covering
-  role-stage and role-review state transitions, by building role management and profile
-  change-request handling into the service layer.
-- Delivered the registration data pipeline for a 120-capacity national analytics event run with
-  the India AI + Tableau User Group and Queen's University Belfast (India GIFT City) on 17
-  August 2026, as measured by a fully pre-registered cohort requiring no on-the-spot fallback,
-  by owning participant records and registration analytics end to end.
-- Stack: Node.js, Express.js, PostgreSQL (Supabase), Prisma, Zod, JWT + bcrypt, REST APIs,
-  SMTP/IMAP, scheduled background jobs; deployed on Render behind Cloudflare.
+- Built the frontend UI/UX architecture and the onboarding verification flow for leaders and
+  speakers.
+- Built Express API routing and request validation, and Prisma/PostgreSQL data workflows.
+- Lead contributor in the team repository (**269 of 427 commits**); the platform runs on Render,
+  Supabase and Cloudflare.
+- Stack: React, Node.js, Express, Prisma, PostgreSQL (Supabase).
 
 ## Additional projects
 
-### Diablex — Clinical Time-Series Analytics Platform — 2024 to present
+### Diablex — Diabetes-Care Platform — Nov 2025 to Feb 2026
 
-#### Full-Stack Developer, Independent
+#### Full-stack developer, Independent
 
-- Reduced noise-driven false anomaly flags in continuous glucose data, as measured by flag
-  counts before and after filtering across ∼1,000 readings per day, by implementing outlier
-  detection, resampling and normalisation for irregular time series.
-- Enabled clinicians to distinguish signal from instrumentation artefact, as measured by
-  data-quality flags attached to every derived statistic, by surfacing provenance and confidence
-  alongside each reported trend.
-- Stack: Node.js, React, MongoDB, Python.
+- Built a clinician dashboard over continuous glucose monitoring (CGM) data.
+- Stack: Node.js, React, MongoDB, Tailwind CSS.
+
+### Quantum-Enhanced AES Encryption — Aug 2023 to Dec 2023
+
+#### Course research project, Cyber Security, Silver Oak University
+
+- Compared AES keys drawn from quantum randomness (Qiskit) against a standard pseudo-random
+  generator using the NIST SP 800-22 statistical test suite.
+- Stack: Python, Qiskit, NumPy, Matplotlib.
+
+### Cryptocurrency Price Forecasting — Jan 2026 to Feb 2026
+
+#### Data analytics project, Independent
+
+- Forecast cryptocurrency prices with Auto-ARIMA after stationarity testing, and presented the
+  results in a Power BI dashboard.
 
 ### Retail Sales Performance Dashboard — 2026
 
-#### Data Analysis Project, Independent
+#### Data analysis project, Independent
 
-- Delivered an executive dashboard covering four KPI tiles and three linked views, as measured
-  by drill-down coverage across region, category and customer segment, by modelling table
-  relationships and wiring dashboard actions for cross-filtering.
-- Surfaced under- and over-performing segments at a glance, as measured by variance against
-  target in a diverging bar view, by designing the encoding around deviation rather than
-  absolute value.
-- Stack: Tableau, data modelling, dashboard actions.
+- Built an executive Tableau dashboard with linked views and drill-down by region, category and
+  customer segment.
 
 ## Technical skills
 
-**Scientific computing & data analysis** Python (NumPy, SciPy, Pandas), exploratory data
-analysis, time-series analysis, statistical hypothesis testing, Monte Carlo methods, uncertainty
-quantification, numerical integration
+**Languages** Python, TypeScript, JavaScript, SQL, GLSL, C/C++, Java
 
-**Large-scale & high-performance computing** batch data-processing pipelines, catalogue-scale
-dataset handling, scheduled background jobs, parallel workloads, performance profiling,
-Linux/CLI workflows
+**Backend & data** FastAPI, Node.js, Express, REST API design, background workers, JWT auth,
+Pydantic, Zod, PostgreSQL, async SQLAlchemy, Alembic, Prisma, Supabase, MongoDB
 
-**Orbital & space data** SGP4/SDP4, TLE ingestion and validation, Skyfield, ephemeris
-cross-validation, conjunction screening, covariance intersection, B-plane geometry, coordinate
-frame transformations
+**Frontend & 3D** React, React Three Fiber, three.js (WebGL2), Zustand, Tailwind CSS
 
-**Machine learning** Scikit-learn, TensorFlow, PyTorch; cross-validation, residual analysis,
-hyperparameter tuning, model selection and evaluation
+**Testing & DevOps** pytest, golden-file regression tests, GitHub Actions CI, Docker Compose, Git,
+Linux, Vercel, Render
 
-**Programming** Python, C/C++, Java, JavaScript, SQL
+**Scientific computing** NumPy, SciPy, Pandas; numerical integration, time-series analysis,
+statistical testing
 
-**Backend & data engineering** REST API design, service architecture, database schema design,
-indexing and query optimisation, JWT/bcrypt authentication, scheduled workers, third-party
-integration; Node.js, Express.js, PostgreSQL, Prisma, Zod, FastAPI, MongoDB, React
+**Orbital & space data** SGP4/SDP4, TLE and OMM data, coordinate frames, conjunction screening,
+B-plane geometry, JPL DE421 and Horizons ephemerides
 
-**Visualisation** Matplotlib, Seaborn, PyVista, Tableau, D3.js
+**Machine learning** scikit-learn, PyTorch, TensorFlow; grouped cross-validation, leakage
+detection, model evaluation
 
-**Research practice** Git/GitHub version control, reproducible analysis, LaTeX, Jupyter,
-technical documentation, collaborative development in multi-member teams
+**Visualisation & tools** Matplotlib, Tableau, Power BI, Jupyter, LaTeX
 
 ## Professional development
 
-India AI + Tableau User Group — Data & Analytics Day (with Queen's University Belfast, India
-GIFT City, and Hubbl). Attendee, 17 August 2026. Hands-on analytics sessions and industry-mentor
-networking; 120-attendee capacity, pre-registration only.
+**India AI + Tableau User Group — Data & Analytics Day**, with Queen's University Belfast, India
+GIFT City. Attendee, 17 August 2026: hands-on analytics sessions and industry-mentor networking
+(120-attendee capacity).
 
-Presented project work in departmental reviews and college innovation challenges.
+## Leadership
 
-## Leadership & service
-
-**Team Lead**, ORCAS research team, Silver Oak University (Jan 2024 – Present) — task
-allocation, code review and reproducibility standards across a six-member team.
-
-Organised and participated in college-level technical events and hackathons.
+- **Team Lead, ORCAS research team**, Silver Oak University (Jan 2024 – Present): task
+  allocation, code review and engineering standards across a six-member team.
+- Presented project work in departmental reviews and college innovation challenges.
 
 ## Additional
 
 Languages: English (full professional proficiency), Hindi (native), Gujarati (native)
 
-Availability: open to research positions, graduate traineeships and postgraduate study
-internationally. Available for relocation.
+Availability: available immediately, with no notice period. Open to engineering and research
+roles anywhere in the world where relocation support or time to relocate is provided.
 
 References: available on request.

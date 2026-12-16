@@ -10,7 +10,7 @@ const { id = 'readme-overlay' } = Astro.props;
   <div class="ov-scrim" data-close></div>
   <div class="ov-panel">
     <div class="ov-top">
-      <h3 class="ov-title" id="ovTitle">Repository preview</h3>
+      <h2 class="ov-title" id="ovTitle">Repository preview</h2>
       <span class="ov-kind label" id="ovKind">README</span>
       <button type="button" class="ov-x tap" data-close aria-label="Close dialog">
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
@@ -83,6 +83,7 @@ const { id = 'readme-overlay' } = Astro.props;
   let kind: HTMLElement | null = null;
   let lastFocus: HTMLElement | null = null;
   let isOpen = false;
+  let closeTimer: number | undefined;
 
   function trap(e: KeyboardEvent) {
     if (!isOpen) return;
@@ -109,6 +110,10 @@ const { id = 'readme-overlay' } = Astro.props;
 
   function show(k: string, t: string, html: string) {
     if (!el || !body || !title || !kind) return;
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
     lastFocus = document.activeElement as HTMLElement;
     kind.textContent = k;
     title.textContent = t;
@@ -127,13 +132,32 @@ const { id = 'readme-overlay' } = Astro.props;
     window.addEventListener('keydown', trap, true);
   }
 
+  function resetImmediate() {
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
+    if (isOpen) {
+      isOpen = false;
+      window.removeEventListener('keydown', trap, true);
+      document.body.style.overflow = '';
+    }
+    if (el && body) {
+      el.classList.remove('in', 'open');
+      el.hidden = true;
+      body.innerHTML = '';
+    }
+  }
+
   function close() {
-    if (!isOpen || !el || !body) return;
+    if (!isOpen) return;
     isOpen = false;
-    el.classList.remove('in');
     window.removeEventListener('keydown', trap, true);
     document.body.style.overflow = '';
-    setTimeout(() => {
+    if (!el || !body) return;
+    el.classList.remove('in');
+    closeTimer = window.setTimeout(() => {
+      closeTimer = undefined;
       if (el && body) {
         el.classList.remove('open');
         el.hidden = true;
@@ -188,5 +212,6 @@ const { id = 'readme-overlay' } = Astro.props;
   }
 
   initOverlay();
+  document.addEventListener('astro:before-swap', resetImmediate);
   document.addEventListener('astro:page-load', initOverlay);
 </script>

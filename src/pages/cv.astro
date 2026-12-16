@@ -92,18 +92,34 @@ const sections = [
     margin-bottom: var(--space-5);
   }
   @media print {
+    :global(:root) {
+      color-scheme: light;
+    }
     :global(.nav),
     :global(.contents),
     :global(.footer),
     .pdf-downloads {
       display: none;
     }
+    :global(.has-contents main) {
+      padding-left: 0;
+    }
     :global(body) {
       background: Canvas;
       color: CanvasText;
     }
-    :global(a) {
-      color: inherit;
+    :global(h1),
+    :global(h2),
+    :global(h3),
+    :global(.lead),
+    :global(.doc),
+    :global(.doc strong),
+    :global(.doc a),
+    :global(.doc code),
+    :global(.doc pre),
+    :global(.doc pre code) {
+      color: CanvasText;
+      background: transparent;
     }
   }
 </style>

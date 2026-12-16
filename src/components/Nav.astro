@@ -68,7 +68,14 @@ const items = [
         menu.querySelector('summary')?.focus();
       }
     });
+    menu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => { menu.open = false; });
+    });
   }
+  document.addEventListener('click', (e) => {
+    const menu = document.querySelector<HTMLDetailsElement>('.nav-menu');
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
   bindMenu();
   document.addEventListener('astro:page-load', bindMenu);
 </script>

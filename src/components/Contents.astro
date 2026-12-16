@@ -1,0 +1,49 @@
+---
+interface Props {
+  sections: { id: string; label: string }[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav class="contents" aria-label="On this page">
+  <ul>
+    {sections.map((s) => <li><a href={`#${s.id}`} class="contents__link">{s.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .contents { display: none; }
+  @media (min-width: 80rem) {
+    .contents { display: block; position: fixed; left: var(--space-6); top: 50%; transform: translateY(-50%); z-index: 5; width: 10rem; }
+    .contents ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+    .contents__link {
+      display: block; padding: var(--space-1) 0 var(--space-1) var(--space-3);
+      border-left: 2px solid transparent; font: var(--t-label); color: var(--text-mid); text-decoration: none;
+    }
+    .contents__link[aria-current='location'] { border-left-color: var(--text-hi); color: var(--text-hi); font-weight: 600; }
+  }
+</style>
+
+<script>
+  function bindContents() {
+    const linksEls = [...document.querySelectorAll<HTMLAnchorElement>('.contents__link')];
+    if (!linksEls.length) return;
+    const byId = new Map(linksEls.map((a) => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          linksEls.forEach((a) => a.removeAttribute('aria-current'));
+          byId.get(e.target.id)?.setAttribute('aria-current', 'location');
+        }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    byId.forEach((_, id) => {
+      const s = document.getElementById(id);
+      if (s) io.observe(s);
+    });
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+  }
+  bindContents();
+  document.addEventListener('astro:page-load', bindContents);
+</script>

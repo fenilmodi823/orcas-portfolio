@@ -1,0 +1,77 @@
+---
+import { LINKS } from '@/data/links';
+
+const email = LINKS.email.replace('mailto:', '');
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="footer section" id="contact">
+  <div class="wrap footer__grid">
+    <div class="footer__lead">
+      <h2>Write to me</h2>
+      <a href={LINKS.email} class="email-link num tap" id="footerEmailLink">
+        {email}<span class="copy-badge label" id="emailCopyBadge" aria-live="polite"></span>
+      </a>
+    </div>
+    <div>
+      <h3 class="label">Elsewhere</h3>
+      <ul>
+        <li><a class="tap" href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="tap" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="tap" href={LINKS.x} target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a class="tap" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="label">Pages</h3>
+      <ul>
+        <li><a class="tap" href="/">Home</a></li>
+        <li><a class="tap" href="/research">Research</a></li>
+        <li><a class="tap" href="/projects">Projects</a></li>
+        <li><a class="tap" href="/cv">CV and résumé</a></li>
+        <li><a class="tap" href="https://orcas-simulation.vercel.app/" target="_blank" rel="noopener">The simulation</a></li>
+      </ul>
+    </div>
+    <p class="footer__colophon label">Set in Archivo and JetBrains Mono. Built with Astro. © {year} Fenil Modi.</p>
+  </div>
+</footer>
+
+<style>
+  .footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+  .footer__lead { grid-column: span 2; }
+  .footer__lead h2 { margin-bottom: var(--space-3); }
+  .email-link { color: var(--orca-cyan); text-decoration: none; font-size: var(--fs-lead); gap: var(--space-3); flex-wrap: wrap; overflow-wrap: anywhere; }
+  .email-link:hover { color: var(--orca-glow); text-decoration: underline; }
+  .copy-badge { color: var(--text-hi); }
+  .footer h3 { margin-bottom: var(--space-3); }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .footer li a { text-decoration: none; color: var(--text-mid); }
+  .footer li a:hover { color: var(--text-hi); text-decoration: underline; }
+  .footer__colophon { grid-column: 1 / -1; margin: var(--space-4) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+  @media (max-width: 63.99rem) {
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer__lead { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99rem) {
+    .footer__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  function bindEmail() {
+    const link = document.getElementById('footerEmailLink');
+    const badge = document.getElementById('emailCopyBadge');
+    if (!link || link.dataset.bound) return;
+    link.dataset.bound = '1';
+    link.addEventListener('click', () => {
+      const address = link.textContent?.replace('Copied', '').trim() ?? '';
+      navigator.clipboard?.writeText(address).then(() => {
+        if (!badge) return;
+        badge.textContent = 'Copied';
+        setTimeout(() => { badge.textContent = ''; }, 2000);
+      }).catch((err: unknown) => console.warn('email copy failed', err));
+    });
+  }
+  bindEmail();
+  document.addEventListener('astro:page-load', bindEmail);
+</script>

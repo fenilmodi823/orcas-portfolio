@@ -1,223 +1,168 @@
 ---
 ---
 
-<div class="paper-block-grid">
-  <div class="paper-summary">
-    <div class="paper-badge mono">
-      <span>Published · ICSSIT 2026 · Paper ID 1849</span>
+<div class="paper-block">
+  <dl class="record">
+    <div>
+      <dt class="label">Title</dt>
+      <dd class="record-title">
+        Probabilistic Space Debris Conjunction Assessment Using Machine Learning and Covariance Intersection Analysis
+      </dd>
     </div>
-    <h3 class="paper-title">
-      Probabilistic Space Debris Conjunction Assessment Using Machine Learning and Covariance Intersection Analysis
-    </h3>
-    <p class="paper-authors">
-      <em>Fenil Miteshkumar Modi</em>, Satvik V. Khara, Gaurav D. Tivari, Jay Patel, Prathmesh Patel, Gautam Kumawat
-    </p>
-    <p class="paper-venue">
-      <em>2026 7th International Conference on Smart Systems and Inventive Technology (ICSSIT)</em>, <span class="mono">pp. 1957–1962</span><br />
-      Department of Computer Engineering, Silver Oak University · Technically sponsored by the IEEE SMC Society
-    </p>
-    <div class="paper-actions">
-      <a href="https://ieeexplore.ieee.org/document/11656410" class="btn btn-pri" target="_blank" rel="noopener">Read on IEEE Xplore</a>
-      <a href="/projects/orcas" class="btn">View ORCAS System</a>
+    <div>
+      <dt class="label">Status</dt>
+      <dd>Published — IEEE Xplore</dd>
     </div>
+    <div>
+      <dt class="label">Authors</dt>
+      <dd>
+        <strong>Fenil Miteshkumar Modi</strong>, Satvik V. Khara, Gaurav D. Tivari, Jay Patel, Prathmesh Patel, Gautam
+        Kumawat
+      </dd>
+    </div>
+    <div>
+      <dt class="label">Venue</dt>
+      <dd>
+        2026 7th International Conference on Smart Systems and Inventive Technology (ICSSIT), technically sponsored by
+        the IEEE SMC Society (Paper ID <span class="num">1849</span>)
+      </dd>
+    </div>
+    <div>
+      <dt class="label">Pages</dt>
+      <dd class="num">1957–1962</dd>
+    </div>
+    <div>
+      <dt class="label">DOI</dt>
+      <dd class="num">
+        <a href="https://doi.org/10.1109/ICSSIT69151.2026.11656410" target="_blank" rel="noopener">
+          10.1109/ICSSIT69151.2026.11656410
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt class="label">IEEE Xplore</dt>
+      <dd class="num">
+        <a href="https://ieeexplore.ieee.org/document/11656410" target="_blank" rel="noopener">
+          ieeexplore.ieee.org/document/11656410
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt class="label">Dates</dt>
+      <dd>Presented online 28–30 July 2026; published 24 August 2026</dd>
+    </div>
+  </dl>
+
+  <div class="paper-actions">
+    <a href="https://ieeexplore.ieee.org/document/11656410" class="btn btn-primary" target="_blank" rel="noopener">
+      Read on IEEE Xplore
+    </a>
+    <a href="/projects/orcas" class="btn">View ORCAS case study</a>
   </div>
 
   <aside class="paper-result">
-    <div class="pr-head mono">
-      <span>As Published · Simulated Covariance · T₀ 2009-02-10 16:56 UTC</span>
-      <h4>Iridium 33 / Cosmos 2251</h4>
-    </div>
-
-    <dl class="pr-rows mono">
-      <div><dt>Altitude</dt><dd>788.6 km</dd></div>
-      <div><dt>Velocity (Iridium / Cosmos)</dt><dd>7.46 / 7.42 km s⁻¹</dd></div>
-      <div><dt>Covariance det. (P)</dt><dd>2.4 × 10⁴ km²</dd></div>
-      <div><dt>Covariance det. (S)</dt><dd>4.1 × 10⁴ km²</dd></div>
-      <div><dt>Mahalanobis <i>D<sub>M</sub></i></dt><dd>1.84</dd></div>
-      <div class="hi"><dt>Probability <i>P<sub>c</sub></i></dt><dd>4.2 × 10⁻³</dd></div>
-      <div><dt>Alert threshold</dt><dd>1.0 × 10⁻⁴</dd></div>
+    <p class="label">As published, under the paper's simulated covariance, T₀ = 2009-02-10 16:56 UTC</p>
+    <h3 class="pr-title">Iridium 33 / Cosmos 2251</h3>
+    <dl class="pr-rows">
+      <div><dt class="label">Altitude</dt><dd class="num">788.6 km</dd></div>
+      <div><dt class="label">Velocity (Iridium / Cosmos)</dt><dd class="num">7.46 / 7.42 km s⁻¹</dd></div>
+      <div><dt class="label">Covariance det. (P)</dt><dd class="num">2.4 × 10⁴ km²</dd></div>
+      <div><dt class="label">Covariance det. (S)</dt><dd class="num">4.1 × 10⁴ km²</dd></div>
+      <div><dt class="label">Mahalanobis D<sub>M</sub></dt><dd class="num">1.84</dd></div>
+      <div class="hi"><dt class="label">Probability P<sub>c</sub></dt><dd class="num">4.2 × 10⁻³</dd></div>
+      <div><dt class="label">Alert threshold</dt><dd class="num">1.0 × 10⁻⁴</dd></div>
     </dl>
-
-    <p class="pr-verdict">
-      Roughly 42× above threshold under this assumed covariance — real public element sets carry none. Deterministic models of the day called this a <b>miss</b>. The probabilistic pipeline flags it <span class="crit mono">CRITICAL</span>.
-    </p>
-
-    <p class="pr-note mono">
-      Independently reproduced from data published <em>before</em> the collision: 698.0 m closest-approach miss, inside the real-world SOCRATES warning system's own window that week — and the P_c integration matches NASA's own conjunction-assessment reference implementation on 12 of 12 published benchmark cases.
-      <a href="/projects/orcas">Full case study →</a>
+    <p class="pr-note">
+      Roughly 42× above threshold under this assumed covariance — real public element sets carry none. Independently
+      reproduced from data published before the collision: <span class="num">698.0 m</span> closest-approach miss, and
+      the <em>P<sub>c</sub></em> integration matches NASA CARA on <span class="num">12 / 12</span> published reference
+      cases. <a href="/projects/orcas">Full case study</a>
     </p>
   </aside>
 </div>
 
 <style>
-  .paper-block-grid {
+  .paper-block {
+    margin-top: var(--space-5);
+  }
+  .record {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .record > div {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: clamp(24px, 4vw, 48px);
-    align-items: start;
-    padding: clamp(24px, 4vw, 40px);
-    background: var(--glass-fill);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    border: 1px solid var(--glass-edge);
-    border-radius: var(--r-panel);
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .paper-badge {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    margin-bottom: 12px;
-    display: block;
+  @media (min-width: 48rem) {
+    .record > div {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: baseline;
+    }
   }
-  .paper-title {
-    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-    font-weight: 300;
+  .record dd {
+    margin: 0;
     color: var(--text-hi);
-    line-height: 1.3;
-    margin: 0 0 14px;
+    overflow-wrap: anywhere;
   }
-  .paper-authors {
-    font-size: 13.5px;
-    color: var(--text);
-    margin: 0 0 8px;
+  .record-title {
+    font-weight: 600;
   }
-  .paper-authors em {
-    color: var(--text-hi);
-    font-style: normal;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .paper-venue {
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: var(--text-lo);
-    margin: 0 0 24px;
+  .record a {
+    color: var(--orca-cyan);
   }
   .paper-actions {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-5) 0;
   }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 9px 18px;
-    border-radius: var(--r-pill);
-    font-size: 12.5px;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    color: var(--text-hi);
-    background: rgba(232, 237, 247, 0.04);
-    transition: all var(--t-fast) var(--ease);
-  }
-  .btn:hover {
-    border-color: var(--line-hi);
-    background: rgba(232, 237, 247, 0.08);
-  }
-  .btn-pri {
-    border-color: rgba(0, 229, 255, 0.4);
-    color: var(--cyan);
-    background: rgba(0, 229, 255, 0.06);
-  }
-  .btn-pri:hover {
-    border-color: var(--cyan);
-    background: rgba(0, 229, 255, 0.12);
-  }
-
-  /* Result Aside */
   .paper-result {
-    border: 1px solid var(--line);
-    border-radius: var(--r-cell);
-    padding: 20px;
-    background: var(--void-2);
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-cell);
+    background: var(--abyss);
+    max-width: 42rem;
   }
-  .pr-head {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
+  .paper-result > .label {
+    margin: 0 0 var(--space-1);
   }
-  .pr-head span {
-    font-size: 9.5px;
-    color: var(--text-lo);
-    letter-spacing: 0.1em;
-  }
-  .pr-head h4 {
-    font-size: 13.5px;
-    color: var(--text-hi);
-    margin: 0;
-    font-family: inherit;
+  .pr-title {
+    font-size: 18px;
+    margin: 0 0 var(--space-4);
   }
   .pr-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0 0 16px;
-    font-size: 11.5px;
+    margin: 0 0 var(--space-4);
+    border-top: 1px solid var(--rule);
   }
-  .pr-rows div {
+  .pr-rows > div {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 2px 0;
-  }
-  .pr-rows dt {
-    color: var(--text-lo);
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--rule);
   }
   .pr-rows dd {
     margin: 0;
     color: var(--text-hi);
+    font-size: 14px;
   }
-  .pr-rows div.hi dt,
-  .pr-rows div.hi dd {
-    color: var(--cyan);
-    font-weight: 500;
-  }
-  .pr-verdict {
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--text);
-    margin: 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
+  .pr-rows .hi dd {
+    color: var(--orca-cyan);
+    font-weight: 700;
   }
   .pr-note {
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--text-lo);
-    margin: 10px 0 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-mid);
   }
   .pr-note a {
-    color: var(--cyan);
-    text-decoration: none;
-  }
-  .pr-note a:hover {
-    text-decoration: underline;
-  }
-  .crit {
-    color: var(--critical);
-    letter-spacing: 0.1em;
-  }
-
-  @media (max-width: 840px) {
-    .paper-block-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .paper-block-grid {
-      padding: 18px 16px;
-    }
-    .paper-actions {
-      flex-direction: column;
-    }
-    .btn {
-      width: 100%;
-      justify-content: center;
-    }
+    color: var(--orca-cyan);
   }
 </style>

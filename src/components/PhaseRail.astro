@@ -1,144 +1,83 @@
 ---
-import { ORCAS_PHASES, type PhaseEntry } from '@/data/phases';
+import { ORCAS_PHASES, type PhaseEntry, type PhaseStatus } from '@/data/phases';
 
 interface Props {
   phases?: PhaseEntry[];
 }
 
 const { phases = ORCAS_PHASES } = Astro.props;
+
+const STATUS_LABEL: Record<PhaseStatus, string> = {
+  done: 'Done',
+  now: 'In progress',
+  planned: 'Planned',
+};
 ---
 
-<div class="phase-rail-wrap">
-  <ol class="phase-rail">
-    {phases.map((p) => (
-      <li class:list={['phase-item', p.status]}>
-        <div class="phase-track">
-          <span class="phase-node mono">{p.id}</span>
-          <span class="phase-line" />
-        </div>
-        <div class="phase-content">
-          <div class="phase-head">
-            <h4 class="phase-title">{p.title}</h4>
-            <span class="phase-badge mono">{p.status}</span>
-          </div>
-          <p class="phase-desc">{p.description}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
-</div>
+<ol class="phase-rail">
+  {phases.map((p) => (
+    <li class:list={['phase-row', `phase-row--${p.status}`]}>
+      <span class="num phase-id">{p.id}</span>
+      <div class="phase-body">
+        <h3 class="phase-title">{p.title}</h3>
+        <p class="phase-desc">{p.description}</p>
+      </div>
+      <span class="label phase-status">{STATUS_LABEL[p.status]}</span>
+    </li>
+  ))}
+</ol>
 
 <style>
-  .phase-rail-wrap {
-    margin: clamp(32px, 5vw, 56px) 0;
-  }
   .phase-rail {
     list-style: none;
+    margin: var(--space-5) 0 0;
     padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    border-top: 1px solid var(--rule);
   }
-  .phase-item {
+  .phase-row {
     display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 20px;
-    position: relative;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
   }
-  .phase-track {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  @media (min-width: 48rem) {
+    .phase-row {
+      grid-template-columns: 4rem minmax(0, 1fr) 7rem;
+      gap: var(--space-6);
+    }
   }
-  .phase-node {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--r-chip);
-    font-size: 11px;
-    border: 1px solid var(--line);
-    background: var(--void-2);
-    color: var(--text-lo);
-    flex: none;
-    z-index: 1;
+  .phase-id {
+    font-size: 14px;
+    color: var(--text-hi);
   }
-  .phase-item.done .phase-node {
-    border-color: rgba(0, 229, 255, 0.4);
-    color: var(--cyan);
-    background: rgba(0, 229, 255, 0.05);
-  }
-  .phase-item.now .phase-node {
-    border-color: var(--cyan);
-    color: var(--void);
-    background: var(--cyan);
-    box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
-  }
-  .phase-line {
-    width: 1px;
-    flex: 1;
-    min-height: 24px;
-    background: var(--line);
-    margin: 4px 0;
-  }
-  .phase-item:last-child .phase-line {
-    display: none;
-  }
-  .phase-content {
-    padding-bottom: 28px;
-  }
-  .phase-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
+  .phase-body {
+    min-width: 0;
   }
   .phase-title {
-    font-size: 15px;
-    font-weight: 400;
+    font-size: 17px;
+    font-weight: 600;
     color: var(--text-hi);
-    margin: 0;
-  }
-  .phase-badge {
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: var(--r-chip);
-    border: 1px solid var(--line);
-    color: var(--text-xlo);
-  }
-  .phase-item.done .phase-badge {
-    color: var(--text-lo);
-    border-color: var(--line-hi);
-  }
-  .phase-item.now .phase-badge {
-    color: var(--cyan);
-    border-color: rgba(0, 229, 255, 0.35);
-    background: rgba(0, 229, 255, 0.06);
+    margin: 0 0 var(--space-1);
   }
   .phase-desc {
-    font-size: 13.5px;
-    color: var(--text);
-    line-height: 1.6;
     margin: 0;
+    max-width: 68ch;
+    color: var(--text-mid);
   }
-
-  @media (max-width: 480px) {
-    .phase-item {
-      grid-template-columns: 36px 1fr;
-      gap: 12px;
-    }
-    .phase-node {
-      width: 28px;
-      height: 28px;
-      font-size: 10px;
-    }
-    .phase-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
+  .phase-status {
+    grid-column: 2;
+    color: var(--text-mid);
+  }
+  .phase-row--now .phase-status {
+    color: var(--orca-cyan);
+    font-weight: 600;
+  }
+  @media (min-width: 48rem) {
+    .phase-status {
+      grid-column: auto;
+      text-align: right;
     }
   }
 </style>

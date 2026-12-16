@@ -1,58 +1,67 @@
-export interface SkillGroup {
-  g: string;
-  hint: string;
-  items: string[];
+export interface Skill {
+  name: string;
+  where?: string;
 }
 
-/** The locked 2026-12-01 résumé's skills, without self-rated scores. */
+export interface SkillGroup {
+  group: string;
+  items: Skill[];
+}
+
+/** Stage B §6.6 and Fenil's answers (§9.1 #6). No scores. `where` names where a skill can be seen in ORCAS; absent means confirmed by Fenil from other work. */
 export const SKILLS: SkillGroup[] = [
   {
-    g: 'Backend & data',
-    hint: 'Tested services and the databases under them.',
+    group: 'Orbital and scientific computing',
     items: [
-      'FastAPI & Python',
-      'Node.js & Express',
-      'PostgreSQL, SQLAlchemy & Alembic',
-      'Prisma, Supabase & MongoDB',
-      'REST APIs, background workers & JWT auth',
+      { name: 'SGP4 / SDP4 propagation', where: 'ORCAS backend and @orcas/physics' },
+      { name: 'JPL ephemerides (DE421 SPK, Horizons)', where: 'the Solar System bake; Skyfield in the 2025 prototype' },
+      { name: 'Coordinate transforms (ECI/ECEF/geodetic)', where: 'ORCAS backend' },
+      { name: 'NumPy & SciPy', where: 'ORCAS backend' },
+      { name: 'Pandas' },
+      { name: 'Collision probability under uncertainty (P_c, maximum P_c)', where: 'ORCAS backend, matched NASA CARA 12 / 12' },
     ],
   },
   {
-    g: 'Frontend & 3D',
-    hint: 'Where the data becomes something you can look at.',
+    group: 'Machine learning',
     items: [
-      'React & React Three Fiber',
-      'three.js (WebGL2) & GLSL',
-      'TypeScript',
-      'Zustand',
-      'Tailwind CSS',
+      { name: 'scikit-learn (Random Forest, feature engineering, grouped validation)', where: 'ORCAS object classifier, retired' },
+      { name: 'TensorFlow & PyTorch' },
+      { name: 'LSTM / time-series forecasting' },
     ],
   },
   {
-    g: 'Orbital & scientific computing',
-    hint: 'Propagation, coordinate frames, and the numerics underneath them.',
+    group: 'Languages',
     items: [
-      'SGP4 / SDP4 propagation',
-      'Conjunction screening & collision probability',
-      'JPL DE421 & Horizons ephemerides',
-      'Coordinate frames',
-      'NumPy, SciPy & Pandas',
+      { name: 'Python', where: 'ORCAS backend' },
+      { name: 'JavaScript / TypeScript', where: 'the ORCAS renderer' },
+      { name: 'C / C++' },
+      { name: 'Java' },
+      { name: 'SQL', where: 'ORCAS backend' },
     ],
   },
   {
-    g: 'Testing & DevOps',
-    hint: 'The unglamorous half that keeps it right.',
+    group: 'Web and 3D',
     items: [
-      'pytest & golden-file tests',
-      'GitHub Actions CI',
-      'Docker Compose',
-      'Git & Linux',
-      'Vercel & Render',
+      { name: 'React & React-Three-Fiber', where: 'the ORCAS simulation' },
+      { name: 'three.js / WebGL', where: 'the ORCAS renderer' },
+      { name: 'GLSL shaders', where: 'the ORCAS renderer' },
+      { name: 'FastAPI & Node.js', where: 'ORCAS backend and build scripts' },
+      { name: 'Astro', where: 'this site' },
+      { name: 'Tailwind CSS' },
+      { name: 'D3 & Chart.js' },
     ],
   },
   {
-    g: 'Machine learning',
-    hint: 'Measured honestly: grouped splits and leakage checks, not just a fit.',
-    items: ['scikit-learn', 'PyTorch', 'Grouped cross-validation', 'Leakage detection', 'Model evaluation'],
+    group: 'Data, testing and delivery',
+    items: [
+      { name: 'PostgreSQL', where: 'ORCAS backend' },
+      { name: 'Testing (pytest, Vitest, golden-file tests)', where: 'ORCAS' },
+      { name: 'Git & Docker', where: 'ORCAS' },
+      { name: 'Vercel static deployment', where: 'this site and the ORCAS simulation' },
+      { name: 'Matplotlib & Seaborn' },
+      { name: 'PyVista & Cartopy', where: '2025 prototype' },
+      { name: 'Jupyter & LaTeX' },
+      { name: 'AWS & GCP & Linux' },
+    ],
   },
 ];

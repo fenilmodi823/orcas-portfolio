@@ -1,0 +1,48 @@
+/* Long-form markdown document styles (.doc) shared by /cv, /projects/orcas, /research and README overlay. */
+.doc { color: var(--text-mid); font-size: var(--fs-body); line-height: 1.65; }
+.doc > *:first-child { margin-top: 0; }
+.doc h1 { font-size: var(--fs-h2); margin: 0 0 var(--space-4); }
+.doc h2 { font-size: var(--fs-h3); margin: var(--space-10) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--rule); }
+.doc h3 { font-size: var(--fs-lead); margin: var(--space-6) 0 var(--space-2); }
+.doc p { margin: 0 0 var(--space-4); }
+.doc ul, .doc ol { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+.doc li { margin: 0 0 var(--space-2); }
+.doc strong { color: var(--text-hi); font-weight: 600; }
+.doc a { color: var(--orca-cyan); text-decoration: underline; }
+.doc a:hover { color: var(--orca-glow); }
+.doc code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--abyss);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  padding: 2px var(--space-1);
+  color: var(--text-hi);
+}
+.doc pre {
+  background: var(--abyss);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-cell);
+  padding: var(--space-4);
+  overflow-x: auto;
+  margin: 0 0 var(--space-5);
+}
+.doc pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.6; color: var(--text-mid); }
+.doc blockquote {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 2px solid var(--orca-cyan);
+  color: var(--text-mid);
+}
+.doc hr { border: 0; border-top: 1px solid var(--rule); margin: var(--space-8) 0; }
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--space-5);
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+}
+.doc th, .doc td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); }
+.doc th { font: var(--t-label); color: var(--text-mid); }
+.doc td { font-variant-numeric: tabular-nums; }

@@ -39,7 +39,7 @@ const year = new Date().getUTCFullYear();
 <style>
   .footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
   .footer__lead { grid-column: span 2; }
-  .footer__lead h2 { margin-bottom: var(--space-3); }
+  .footer__lead h2 { margin-bottom: var(--space-3); text-wrap: balance; }
   .email-link { color: var(--orca-cyan); text-decoration: none; font-size: var(--fs-lead); gap: var(--space-3); flex-wrap: wrap; overflow-wrap: anywhere; }
   .email-link:hover { color: var(--orca-glow); text-decoration: underline; }
   .copy-badge { color: var(--text-hi); }

@@ -9,14 +9,14 @@ const { row } = Astro.props;
 ---
 
 <li class="res-row">
-  <div class="res-meta">
-    <span class="num res-yr">{row.yr}</span>
-    <span class="label">{row.st}</span>
-  </div>
   <div class="res-body">
     <h3 class="res-title">{row.t}</h3>
     <p class="res-ab">{row.ab}</p>
     <p class="label res-tags">{row.tags.join(', ')}</p>
+  </div>
+  <div class="res-meta">
+    <span class="num res-yr">{row.yr}</span>
+    <span class="label">{row.st}</span>
   </div>
 </li>
 
@@ -28,22 +28,26 @@ const { row } = Astro.props;
     padding: var(--space-5) 0;
     border-bottom: 1px solid var(--rule);
   }
-  @media (min-width: 48rem) {
-    .res-row {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      gap: var(--space-6);
-      align-items: baseline;
-    }
-  }
   .res-meta {
     display: flex;
     gap: var(--space-3);
     align-items: baseline;
   }
   @media (min-width: 48rem) {
+    .res-row {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: baseline;
+    }
     .res-meta {
+      grid-column: 1;
+      grid-row: 1;
       flex-direction: column;
       gap: var(--space-1);
+    }
+    .res-body {
+      grid-column: 2;
+      grid-row: 1;
     }
   }
   .res-yr {

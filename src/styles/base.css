@@ -1,5 +1,6 @@
-/* Hallmark · checked: 2026-12-16 · genre: editorial · theme: custom · shape: portfolio · surface: absolute · posture: restrained · job: present ORCAS and engineering work · hero: asymmetric split · nav: edge bar and details menu · footer: index columns and colophon · redesign: full · built: Fenil Modi portfolio (ORCAS Stage B) · states: 6 · contrast: pass */
+/* Hallmark · checked: 2026-12-16 · genre: editorial · theme: custom · shape: portfolio · surface: absolute · posture: restrained · job: present ORCAS and engineering work · hero: asymmetric split · nav: edge bar and details menu · footer: index columns and colophon · redesign: full · copy: verbatim · built: Fenil Modi portfolio (ORCAS Stage B) · states: 6 · contrast: pass */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: V, dark void with restrained cyan accent only on primary actions and focus rings; intentional to match the ORCAS instrument without glass */
+/* Hallmark · dropped #contact, #ringTextA, #ringTextB, ${repoUrl}, {href}, {sec.href}, https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption, https://github.com/fenilmodi823/University, https://github.com/fenilmodi823/diablex-core, onclick="window.openReadmeOverlay && window.openReadmeOverlay('${esc(r.name)}', '${esc(r.url)}')" · Plate.astro and Dock.astro deleted per spec §9.1 #4, nav Contact became direct Email link per choice 4, repo links moved into work.ts (still rendered on / and /projects), and README button moved from inline onclick to addEventListener */
 /* Portfolio base: faces, the editorial scale and layout. Colours come only from tokens.css. */
 @font-face {
   font-family: "Archivo Variable";
@@ -69,7 +70,7 @@ a:hover { color: var(--text-hi); }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .section { padding-block: var(--section); border-top: 1px solid var(--rule); }
-.page-head { padding-top: clamp(2.5rem, 6vh, 4.5rem); padding-bottom: clamp(2rem, 5vh, 3.5rem); }
+.page-head { padding-top: var(--space-12); padding-bottom: var(--space-8); }
 .page-head h1 { margin-bottom: var(--space-4); }
 .page-head p { margin: 0 0 var(--space-5); }
 
@@ -87,9 +88,10 @@ a:hover { color: var(--text-hi); }
 }
 .btn:hover { border-color: var(--text-lo); }
 .btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
 .btn-primary { background: var(--orca-cyan); border-color: var(--orca-cyan); color: var(--void); }
 .btn-primary:hover { background: var(--orca-glow); border-color: var(--orca-glow); color: var(--void); }
-.tap { min-height: 24px; display: inline-flex; align-items: center; }
+.tap { min-height: 24px; min-width: 24px; display: inline-flex; align-items: center; }
 @media (pointer: coarse) { .btn, .tap { min-height: 44px; min-width: 44px; } }
 
 @media (prefers-reduced-motion: reduce) {

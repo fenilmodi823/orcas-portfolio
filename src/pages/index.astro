@@ -2,20 +2,44 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Dock from '@/components/Dock.astro';
-import Plate from '@/components/Plate.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import Contents from '@/components/Contents.astro';
+import Footer from '@/components/Footer.astro';
+import Capture from '@/components/Capture.astro';
+import FigureRow from '@/components/FigureRow.astro';
+import WorkIndex from '@/components/WorkIndex.astro';
 import { LINKS } from '@/data/links';
 import { TIMELINE } from '@/data/timeline';
+import { FIGURES_2009, PROOFS } from '@/data/proofs';
+import { WORK } from '@/data/work';
+import captures from '@/assets/captures/captures.json';
+import heroClosePass from '@/assets/captures/hero-close-pass.png';
+import issPanel from '@/assets/captures/iss-panel.png';
+import statusPasses from '@/assets/captures/status-passes.png';
+import solarSystem from '@/assets/captures/solar-system.png';
+import '@/styles/home.css';
+
+const SIM_URL = 'https://orcas-simulation.vercel.app/';
 
 const sections = [
-  { label: 'Top', href: '#top' },
-  { label: 'Statement', href: '#statement' },
-  { label: 'About', href: '#about' },
-  { label: 'ORCAS', href: '#orcas' },
-  { label: 'Projects', href: '#work' },
-  { label: 'Contact', href: '#contact' },
+  { id: '2009', label: '10 February 2009' },
+  { id: 'distance', label: 'Distance and risk' },
+  { id: 'orcas', label: 'What ORCAS is now' },
+  { id: 'work', label: 'The rest of the work' },
+  { id: 'background', label: 'Background' },
+  { id: 'contact', label: 'Contact' },
 ];
+
+const heroCap = captures['hero-close-pass'];
+const heroCaption = `${heroCap.pair}, closest approach ${heroCap.tca_utc}, miss ${heroCap.miss_km} km. Elements as of ${heroCap.elements_as_of}.`;
+const issCap = captures['iss-panel'];
+const issCaption = `${issCap.object} (NORAD ${issCap.norad}), altitude ${issCap.altitude}, velocity ${issCap.velocity}, inclination ${issCap.inclination}. Dock clock ${issCap.dock_utc}.`;
+const passesCap = captures['status-passes'];
+const passesCaption = `${passesCap.object}, elements as of ${passesCap.elements_as_of}. Dock clock ${passesCap.dock_utc}.`;
+const solarCap = captures['solar-system'];
+const solarCaption = `${solarCap.object}. Dock clock ${solarCap.dock_utc}.`;
+
+const legendList = captures.home.legend;
+const orbitLine = `Objects are coloured by orbit in the simulation legend: ${legendList.slice(0, -1).join(', ')} and ${legendList[legendList.length - 1]}.`;
 
 const personLd = {
   '@context': 'https://schema.org',
@@ -32,461 +56,144 @@ const personLd = {
   title="Systems that watch the sky"
   description="Fenil Modi — Space systems, orbital mechanics, probabilistic conjunction assessment, and research software."
   jsonLd={personLd}
+  contents
 >
-  <Background slot="background" />
   <Nav currentPath="/" />
-  <Dock sections={sections} />
+  <Contents sections={sections} />
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero wrap" id="hero">
-      <div class="eyebrow">
-        <span class="mono">Fenil Modi · Space Systems & Software</span>
-      </div>
-
-      <h1 class="hero-title">
-        <span class="ln">Systems</span>
-        <span class="ln">that watch</span>
-        <span class="ln accent-word">the sky</span>
-      </h1>
-
-      <div class="hero-foot">
-        <p class="hero-note">
-          In February 2009, two satellites were tracked as a safe miss — half a kilometre apart. They collided anyway, at 11.7 km/s, scattering thousands of fragments across low Earth orbit. The tools that missed it measured distance. I build <strong>ORCAS</strong>: software that measures probability instead, and would have flagged that collision as critical.
+      <Background />
+      <div class="hero-copy">
+        <h1>Systems that watch the sky</h1>
+        <p class="hero-sentence lead">
+          I build ORCAS, software that measures collision risk as probability.
         </p>
-        <div class="readout">
-          <div><span class="mono">Epoch · UTC</span><span class="v mono" id="utcClock">--:--:--</span></div>
-          <div><span class="mono">Paper</span><span class="v">ICSSIT 2026 · 1849</span></div>
-          <div><span class="mono">Status</span><span class="v" style="color: var(--cyan);">Published · IEEE Xplore</span></div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={SIM_URL} target="_blank" rel="noopener">Open the simulation</a>
+          <a class="tap hero-link" href={LINKS.email}>Email me</a>
+          <a class="tap hero-link" href="/cv">CV</a>
         </div>
+      </div>
+      <div class="hero-media">
+        <Capture
+          src={heroClosePass}
+          alt="The ORCAS simulation following two objects at their closest approach, with the close-approach table open."
+          caption={heroCaption}
+          eager
+        />
       </div>
     </section>
 
-    <!-- STATEMENT -->
-    <section class="sec wrap" id="statement">
-      <div class="statement-grid">
-        <div class="statement-col">
-          <span class="mono sec-tag">The Core Problem</span>
-          <h2 class="sec-h2">A “safe distance” isn’t always safe.</h2>
-        </div>
-        <div class="statement-col prose">
-          <p>
-            Every tracked satellite position carries some uncertainty — less a point than a small cloud of possible locations. Two satellites can be reported half a kilometre apart and still have those clouds overlap enough to collide. Distance alone can’t see that; only the shape of the uncertainty can.
-          </p>
-          <p>
-            ORCAS combines classical orbital mechanics with machine learning to compute that risk directly — a real probability of collision (<em>P<sub>c</sub></em>), for thousands of objects at once, not just a yes/no distance check.
-          </p>
-          <p>
-            They weren’t wrong about the distance in 2009. They were wrong to treat it as a distance.
-          </p>
-        </div>
+    <section class="section wrap" id="2009">
+      <h2>10 February 2009</h2>
+      <div class="prose-stack measure">
+        <p>
+          In February 2009, two satellites were tracked as a safe miss — half a kilometre apart. They collided anyway, at
+          11.7 km/s, scattering thousands of fragments across low Earth orbit. The tools that missed it measured distance.
+          I build <strong>ORCAS</strong>: software that measures probability instead. From the data published before the
+          collision, its maximum collision probability for that pass is above NASA's threshold for action.
+        </p>
+      </div>
+      <FigureRow figures={FIGURES_2009} />
+    </section>
+
+    <section class="section wrap" id="distance">
+      <h2>A “safe distance” isn’t always safe.</h2>
+      <div class="prose-stack measure">
+        <p>
+          Every tracked satellite position carries some uncertainty — less a point than a small cloud of possible
+          locations. Two satellites can be reported half a kilometre apart and still have those clouds overlap enough to
+          collide. Distance alone can’t see that; only the shape of the uncertainty can.
+        </p>
+        <p>
+          ORCAS combines classical orbital mechanics with the uncertainty in every tracked position to compute that risk
+          directly: the highest collision probability that uncertainty allows (maximum <em>P<sub>c</sub></em>), for every
+          pair it screens, not just a yes/no distance check.
+        </p>
+        <p>
+          The distance they predicted was wrong by more than half a kilometre, and nothing in it said how wrong it might be.
+        </p>
       </div>
     </section>
 
-    <!-- ABOUT & TRAJECTORY -->
-    <section class="sec wrap" id="about">
-      <div class="sec-head">
+    <section class="section wrap" id="orcas">
+      <h2>What ORCAS is now</h2>
+      <div class="captures-grid">
+        <Capture
+          src={issPanel}
+          alt="The ORCAS simulation focused on ISS (ZARYA) with the object information panel open."
+          caption={issCaption}
+          sizes="(min-width: 64rem) 78vw, 100vw"
+        />
+        <Capture
+          src={statusPasses}
+          alt="The ORCAS close-approach table listing screened satellite passes with miss distance and maximum collision probability."
+          caption={passesCaption}
+          sizes="(min-width: 48rem) 46vw, 100vw"
+        />
+        <Capture
+          src={solarSystem}
+          alt="The ORCAS inner Solar System view showing the Sun, Mercury, Venus, Earth and Mars on their orbital paths."
+          caption={solarCaption}
+          sizes="(min-width: 48rem) 46vw, 100vw"
+        />
+      </div>
+
+      <div class="orcas-details">
         <div>
-          <div class="eyebrow"><span class="mono">Trajectory</span></div>
-          <h2 class="sec-h2">Background & Path</h2>
+          <h3 class="orcas-subhead">Built</h3>
+          <ul class="built-list">
+            <li>The whole public catalogue as GPU points, propagated with SGP4 in the browser.</li>
+            <li>Catalogue-wide close-approach screening with a labelled maximum <em>P<sub>c</sub></em>.</li>
+            <li>The Earth, Sun and Moon on the simulation clock, checked against JPL DE421.</li>
+            <li>The planets, the major moons and the spacecraft beyond Earth orbit.</li>
+          </ul>
         </div>
-        <p class="sec-note mono">B.Tech Computer Engineering · Silver Oak University</p>
+        <div>
+          <h3 class="orcas-subhead">Checks and record</h3>
+          <ul class="proofs num">
+            {PROOFS.map((p) => (
+              <li>
+                {p.text}
+                {p.href && (
+                  <a class="tap" href={p.href} target="_blank" rel="noopener">
+                    {p.linkLabel ?? p.href}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <div class="timeline-grid">
+      <p class="orbit-line measure">{orbitLine}</p>
+      <div class="orcas-links">
+        <a class="tap" href="/projects/orcas">Read the case study</a>
+        <a class="tap" href={SIM_URL} target="_blank" rel="noopener">Open the simulation</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work">
+      <h2>The rest of the work</h2>
+      <WorkIndex rows={WORK} />
+    </section>
+
+    <section class="section wrap" id="background">
+      <h2>Background</h2>
+      <ol class="timeline">
         {TIMELINE.map((item) => (
-          <div class="timeline-card">
-            <span class="mono timeline-yr">{item.yr}</span>
-            <h3 class="timeline-title">{item.t}</h3>
-            <p class="timeline-desc">{item.d}</p>
-          </div>
+          <li class="timeline__row">
+            <span class="num timeline__yr">{item.yr}</span>
+            <div>
+              <strong class="timeline__t">{item.t}</strong>
+              <p class="timeline__d">{item.d}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
 
-    <!-- ORCAS TEASER -->
-    <section class="sec wrap" id="orcas">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow"><span class="mono">Featured System</span></div>
-          <h2 class="sec-h2">ORCAS Deep Dive</h2>
-        </div>
-        <a href="/projects/orcas" class="sec-link mono">Explore Case Study & Simulation →</a>
-      </div>
-
-      <div class="orcas-teaser-card">
-        <div class="teaser-content">
-          <span class="mono teaser-badge">Phase P1 Verified · Historical Golden-File Rebuilt</span>
-          <h3 class="teaser-title">Orbital Risk & Conjunction Assessment System</h3>
-          <p class="teaser-desc">
-            Reconstructs the geometry of the 2009 Iridium–Cosmos collision from real historical element sets — including a closest-approach prediction using only data published before the event. Under the hood: the same orbit propagation and uncertainty-projection math used in operational space-traffic systems.
-          </p>
-          <div class="teaser-metrics mono">
-            <div>
-              <span class="k">Validation Altitude</span>
-              <span class="v">788.6 km</span>
-            </div>
-            <div>
-              <span class="k">NASA CARA Match</span>
-              <span class="v" style="color: var(--cyan);">12 / 12 cases</span>
-            </div>
-            <div>
-              <span class="k">Pre-event Miss Predicted</span>
-              <span class="v" style="color: var(--critical);">698.0 m</span>
-            </div>
-          </div>
-          <div class="teaser-actions">
-            <a href="/projects/orcas" class="btn btn-pri">View Simulation & Case Study</a>
-            <a href="/research" class="btn">Read Paper Write-up</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK TEASER -->
-    <section class="sec wrap" id="work">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow"><span class="mono">Featured Projects</span></div>
-          <h2 class="sec-h2">Systems & Research</h2>
-        </div>
-        <a href="/projects" class="sec-link mono">View All Projects & Skills →</a>
-      </div>
-
-      <div class="work-grid">
-        <ProjectCard
-          variant="feature"
-          eyebrow="Lead Architect · Team Lead since Jan 2024"
-          title="ORCAS"
-          description="Predicts whether two satellites will actually collide — not just how close they'll pass — and reconstructs real historical near-misses to prove it. Began as the Space Debris Tracking System team project at Silver Oak University."
-          tag="Python · Astrodynamics"
-          meta="Phase P1 Done · Paper Published"
-          href="/projects/orcas"
-        />
-        <ProjectCard
-          variant="half"
-          eyebrow="Research Project"
-          title="Quantum-Enhanced AES"
-          description="Evaluating quantum-random key generation via Qiskit against classical PRNGs with NIST SP 800-22 statistical validation."
-          tag="Qiskit · Cryptography"
-          meta="Completed · NIST Validated"
-          href="https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption"
-        />
-        <ProjectCard
-          variant="half"
-          eyebrow="Healthcare Tech"
-          title="Diablex Core"
-          description="Clinician dashboard over continuous glucose monitoring data: a live glucose stream, safe-zone alerts, patient records and a patient app."
-          tag="Node.js · React · MongoDB · Socket.IO"
-          meta="Nov 2025 – Feb 2026"
-          href="https://github.com/fenilmodi823/diablex-core"
-        />
-      </div>
-    </section>
-
-    <!-- PLATE FOOTER -->
-    <Plate />
+    <Footer />
   </main>
 </BaseLayout>
-
-<style>
-  .hero {
-    min-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: clamp(100px, 14vh, 140px);
-    padding-bottom: clamp(60px, 8vh, 90px);
-  }
-  .hero-title {
-    font-size: clamp(2.8rem, 8vw, 6.8rem);
-    font-weight: 200;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    margin: 16px 0 32px;
-  }
-  .hero-title .ln {
-    display: block;
-  }
-  .accent-word {
-    color: var(--cyan);
-  }
-  .hero-foot {
-    display: grid;
-    grid-template-columns: 1.3fr 0.9fr;
-    gap: clamp(24px, 4vw, 56px);
-    align-items: end;
-    margin-top: clamp(24px, 3.5vw, 40px);
-  }
-  .hero-note {
-    font-size: clamp(1.05rem, 1.4vw, 1.22rem);
-    line-height: 1.6;
-    color: var(--text);
-    margin: 0;
-  }
-  .hero-note strong {
-    color: var(--text-hi);
-  }
-  .readout {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 20px;
-    border-left: 1px solid var(--line);
-    background: var(--glass-fill);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    border-radius: var(--r-cell);
-  }
-  .readout div {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    font-size: 11.5px;
-  }
-  .readout span.mono {
-    color: var(--text-xlo);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-size: 10px;
-  }
-  .readout span.v {
-    color: var(--text-hi);
-  }
-
-  @media (max-width: 760px) {
-    .hero-foot {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-  }
-
-  /* Section styles */
-  .sec {
-    padding-top: var(--stack);
-    padding-bottom: var(--stack);
-    border-top: 1px solid var(--line);
-  }
-  .sec-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    margin-bottom: clamp(32px, 5vw, 56px);
-    flex-wrap: wrap;
-  }
-  .sec-h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    font-weight: 200;
-    letter-spacing: -0.03em;
-    color: var(--text-hi);
-    margin: 8px 0 0;
-  }
-  .sec-note {
-    font-size: 11px;
-    color: var(--text-lo);
-    letter-spacing: 0.1em;
-  }
-  .sec-link {
-    font-size: 12px;
-    color: var(--cyan);
-    text-decoration: none;
-    letter-spacing: 0.05em;
-  }
-  .sec-link:hover {
-    text-decoration: underline;
-  }
-  .sec-tag {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  /* Statement Grid */
-  .statement-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: clamp(32px, 5vw, 64px);
-    align-items: center;
-  }
-  .prose p {
-    font-size: 15px;
-    color: var(--text);
-    line-height: 1.7;
-    margin: 0 0 16px;
-  }
-  .prose p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Timeline */
-  .timeline-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: clamp(16px, 2.5vw, 28px);
-  }
-  .timeline-card {
-    padding: 22px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-cell);
-    background: var(--glass-fill);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  }
-  .timeline-yr {
-    font-size: 11px;
-    color: var(--cyan);
-    letter-spacing: 0.15em;
-    display: block;
-    margin-bottom: 8px;
-  }
-  .timeline-title {
-    font-size: 14.5px;
-    color: var(--text-hi);
-    font-weight: 400;
-    margin: 0 0 8px;
-  }
-  .timeline-desc {
-    font-size: 12.5px;
-    color: var(--text-lo);
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  /* ORCAS Teaser */
-  .orcas-teaser-card {
-    padding: clamp(28px, 4vw, 48px);
-    border: 1px solid var(--line-hi);
-    border-radius: var(--r-panel);
-    background: linear-gradient(135deg, rgba(8, 145, 168, 0.08) 0%, rgba(4, 7, 15, 0.6) 100%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  }
-  .teaser-badge {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    margin-bottom: 12px;
-    display: block;
-  }
-  .teaser-title {
-    font-size: clamp(1.4rem, 2.5vw, 2rem);
-    font-weight: 300;
-    color: var(--text-hi);
-    margin: 0 0 12px;
-  }
-  .teaser-desc {
-    font-size: 14.5px;
-    color: var(--text);
-    line-height: 1.65;
-    max-width: 68ch;
-    margin: 0 0 24px;
-  }
-  .teaser-metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 16px;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 24px;
-  }
-  .teaser-metrics .k {
-    font-size: 9.5px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-xlo);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .teaser-metrics .v {
-    font-size: 14px;
-    color: var(--text-hi);
-  }
-  .teaser-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 9px 18px;
-    border-radius: var(--r-pill);
-    font-size: 12.5px;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    color: var(--text-hi);
-    background: rgba(232, 237, 247, 0.04);
-    transition: all var(--t-fast) var(--ease);
-  }
-  .btn:hover {
-    border-color: var(--line-hi);
-    background: rgba(232, 237, 247, 0.08);
-  }
-  .btn-pri {
-    border-color: rgba(0, 229, 255, 0.4);
-    color: var(--cyan);
-    background: rgba(0, 229, 255, 0.06);
-  }
-  .btn-pri:hover {
-    border-color: var(--cyan);
-    background: rgba(0, 229, 255, 0.12);
-  }
-
-  /* Work Grid */
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(16px, 2.5vw, 28px);
-  }
-
-  @media (max-width: 840px) {
-    .statement-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .timeline-grid {
-      grid-template-columns: 1fr;
-    }
-    .orcas-teaser-card {
-      padding: 22px 18px;
-    }
-    .teaser-actions {
-      flex-direction: column;
-    }
-    .btn {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-</style>
-
-<script>
-  function initHeroClock() {
-    const clock = document.getElementById('utcClock');
-    function updateClock() {
-      if (clock) {
-        const now = new Date();
-        clock.textContent = now.toISOString().slice(11, 19);
-      }
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroClock);
-  } else {
-    initHeroClock();
-  }
-  document.addEventListener('astro:page-load', initHeroClock);
-</script>

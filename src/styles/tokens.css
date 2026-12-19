@@ -1,66 +1,136 @@
+/* Copied from orcas/frontend/src/styles/tokens.css at 2f33ac28. Edit there, then copy. */
+/**
+ * Design tokens. Source: ORCAS Vault/02 - Design/Design.md §3-5 and the
+ * decisions table in ORCAS Vault/00 - Meta/Prompt - Phase 3 Design System.md §1.
+ * Every colour in the app lives here — no hex literal elsewhere (Rules.md).
+ */
 :root {
-  /* surface */
-  --void: #04070f;
-  --void-2: #070c18;
-  --void-3: #0a1120;
+  /* Depths */
+  --void: #04070f; /* deepest background, behind the scene */
+  --abyss: #080d18; /* panel base */
+  --deep: #0e1626; /* raised surface */
 
-  /* type */
-  --text-hi: #e8edf7;
-  --text: #9fadc4;
-  --text-lo: #6e7c97; /* 4.8:1 on void — small mono labels stay legible */
-  --text-xlo: #3d4859;
+  /* Accent — bioluminescent cyan, the orca signature */
+  --orca-cyan: #00e5ff;
+  --orca-glow: #5cf2ff; /* hover / active */
 
-  /* the one accent — scarce by decree */
-  --cyan: #00e5ff;
-  --cyan-lift: #5cf2ff;
-  --cyan-deep: #0891a8;
+  /* Semantic */
+  --critical: #ff3b30; /* conjunction alert ONLY */
+  --caution: #ffb020;
+  --nominal: #30d158;
 
-  /* structure */
-  --line: rgba(232, 237, 247, 0.09);
-  --line-hi: rgba(232, 237, 247, 0.16);
+  /* Orbit-class colours — objects render in these AT REST (P4.D23/24).
+     Deuteranopia-checked and 3:1-contrast-checked in Design.md §9: closest
+     simulated pair (--meo/--debris) separated by Euclidean distance 61, all
+     ten pairs >50. None may equal --orca-cyan (selection) or --critical
+     (conjunction). */
+  --leo: #4d9fff; /* azure blue — distinct from the selection cyan */
+  --meo: #3dd68c; /* emerald green */
+  --geo: #ffb020; /* gold — unchanged */
+  --heo: #b57bff; /* violet — HEO / highly elliptical / other */
+  --debris: #8a93a6; /* neutral grey — unchanged, never red */
+  --moon: #e6dcc6; /* natural bodies only (P4.D30) — warm ivory, never a regime colour */
+  --spacecraft: #d6dde8; /* spacecraft beyond Earth orbit (S6c): one neutral, never a regime colour */
+  --titan: #c09d3c; /* Titan's haze (S6b2, B.29): the median of the inner half of its disc in Cassini's natural-colour PIA06230 */
+  /* Planet orbit lines (S4): one hue each, ORCAS's own values, never NASA's RGB
+     (Solar-System-Explorer-Plan §1.3). Muted so none reads as an orbit-class
+     colour, the selection cyan or --critical; each clears 3:1 on --void. */
+  --mercury: #a99e93;
+  --venus: #e9cf96;
+  --earth: #5fb0c8;
+  --mars: #d46f4d;
+  --jupiter: #d9a37a;
+  --saturn: #c9b27c;
+  --uranus: #7fd1c7;
+  --neptune: #5d74c9;
 
-  /* glass — Apple-true */
-  --glass-fill: rgba(11, 17, 30, 0.45);
-  --glass-blur: 30px;
-  --glass-sat: 200%;
-  --glass-edge: rgba(232, 237, 247, 0.18);
+  /* Text */
+  --text-hi: #eaf0fa;
+  --text-mid: #a6b2c6;
+  --text-lo: #6e7b8d; /* P3.5: lightened from #6B7789 — the original failed 4.5:1 even
+    against a fully opaque --void background (4.44:1). See Design.md §9. --text-lo
+    still cannot clear 4.5:1 on ANY glass tier against the worst-case backdrop — it is
+    for large text or fully-opaque (--void, non-glass) contexts only; small text on
+    glass uses --text-mid. */
 
-  /* radii — mixed scale. Beats the glass spec where they disagree. */
-  --r-chip: 8px;
-  --r-cell: 10px;
-  --r-rail: 12px;
-  --r-panel: 18px;
-  --r-modal: 20px;
-  --r-pill: 999px;
+  /* Glass — "Apple-true" tier (decision D2), opacity raised in P3.5's contrast audit
+     (Design.md §9) — D2 anticipated this: "--glass-fill is expected to rise for some
+     surfaces." Values are the minimum that clears 4.5:1 for --text-hi/--text-mid
+     against the worst-case backdrop (Earth's daylit limb), not an arbitrary bump. */
+  --glass-fill: rgba(12, 20, 34, 0.8); /* 1 · base tint */
+  --glass-fill-raised: rgba(12, 20, 34, 0.88); /* legibility tier */
+  --glass-fill-solid: rgba(8, 13, 24, 0.97); /* no-backdrop-filter fallback */
+  --glass-blur: 24px; /* 2 · backdrop blur */
+  --glass-saturate: 160%; /* 3 · saturation lift */
+  --glass-edge: rgba(234, 240, 250, 0.14); /* 4 · glass edge, Stage B */
+  --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.45); /* 5 · elevation */
 
-  /* motion */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-io: cubic-bezier(0.65, 0.05, 0.36, 1);
-  --t-fast: 180ms;
-  --t-base: 380ms;
-  --t-slow: 700ms;
+  /* Radii — one per nesting level (Stage B §4.1) */
+  --radius-xs: 6px; /* still used by HeatmapToggle, SearchPanel */
+  --radius-md: 10px; /* still used by DesignLab, CreditLine */
+  --radius-control: 6px;
+  --radius-cell: 10px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
 
-  /* rhythm */
-  --gutter: clamp(14px, 4vw, 88px);
-  --stack: clamp(64px, 11vh, 168px);
+  /* Spacing — 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
 
-  /* logo focus — written by scroll, read by the background mark */
-  --mark-blur: 0px;
-  --mark-op: 0.05;
+  /* Layout (Stage B.2) */
+  --edge-inset: var(--space-4);
+  --legend-w: 12rem;
+  --status-w: 26rem;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --sheet-peek-h: 12rem;
+  --sheet-full-h: 85dvh;
 
-  /* status — single sanctioned exception to the cyan-only accent rule */
-  --critical: #ff6b5e;
+  /* Elevation */
+  --elev-1: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --elev-2: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --elev-3: 0 12px 48px rgba(0, 0, 0, 0.5);
+  --elev-4: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 2px var(--orca-cyan);
 
-  /* mini-simulation orbit regimes — LEO/SSO reuse --cyan-lift */
-  --regime-meo: #7fa8c9;
-  --regime-geo: #9c8fc4;
-  --regime-heo: #c48f9c;
+  /* Typography — Stage B §4.1–§4.3 (Q47: Archivo; mono for measurements only) */
+  --font-text: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --t-label: 500 12px/16px var(--font-text); /* every label: sentence case, untracked, --text-mid */
+  --t-12: 400 12px/16px var(--font-text);
+  --t-13: 400 13px/20px var(--font-text);
+  --t-15: 400 15px/22px var(--font-text);
+  --t-17: 600 17px/24px var(--font-text);
+  --t-19: 600 19px/26px var(--font-text);
+  --t-22: 600 22px/28px var(--font-text);
+  --num-lead-px: 22px;
+  --t-num-lead: 700 var(--num-lead-px)/28px var(--font-mono);
+  --t-num: 700 15px/20px var(--font-mono);
+  --t-num-sm: 500 13px/18px var(--font-mono);
+  --rule: rgba(234, 240, 250, 0.14);
 
-  /* background watermark — second, dimmer orca mark */
-  --orca-body-faint: #6ea8d8;
-  --orca-mark-faint: #050b16;
+  /* Motion */
+  --dur-micro: 100ms; /* state, never decoration */
+  --dur-short: 180ms;
+  --motion-instant: 100ms ease-out;
+  --motion-quick: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-panel: 320ms; /* pair with --ease-spring, e.g. Framer Motion */
+  --motion-camera: 900ms cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-scale: 1600ms;
+  --motion-label-in: 250ms; /* NASA Eyes' label fade-in (Reference - NASA Eyes §4.2) */
+  --motion-label-out: 750ms; /* ...and its slower fade-out */
 
-  /* Plate footer core gradient */
-  --plate-core-1: #123f66;
-  --plate-core-2: #081a2c;
+  /* Easing curves — standalone, for consumers (e.g. Framer Motion) that need
+     a raw timing function rather than the combined shorthand above. */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-quick: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.5, 1);
+  --ease-camera: cubic-bezier(0.65, 0, 0.35, 1);
 }

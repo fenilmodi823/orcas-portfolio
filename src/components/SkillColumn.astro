@@ -8,61 +8,48 @@ interface Props {
 const { group } = Astro.props;
 ---
 
-<div class="skill-col">
-  <div class="skill-head">
-    <h3 class="skill-group-name">{group.g}</h3>
-    <p class="skill-hint">{group.hint}</p>
-  </div>
+<section class="skill-group">
+  <h3 class="skill-group__title">{group.group}</h3>
   <ul class="skill-list">
-    {group.items.map((name) => (
-      <li class="skill-item">
-        <span class="skill-name">{name}</span>
+    {group.items.map((item) => (
+      <li>
+        <span class="skill-name">{item.name}</span>
+        {item.where && <span class="label skill-where">Seen in {item.where}</span>}
       </li>
     ))}
   </ul>
-</div>
+</section>
 
 <style>
-  .skill-col {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: clamp(20px, 3vw, 28px);
-    border: 1px solid var(--line);
-    border-radius: var(--r-panel);
-    background: var(--glass-fill);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  .skill-group {
+    min-width: 0;
   }
-  .skill-group-name {
-    font-size: 14px;
-    font-weight: 400;
+  .skill-group__title {
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 600;
     color: var(--text-hi);
-    margin: 0 0 6px;
-  }
-  .skill-hint {
-    font-size: 12px;
-    color: var(--text-lo);
-    margin: 0;
-    line-height: 1.5;
+    margin: 0 0 var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--rule);
   }
   .skill-list {
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-  }
-  .skill-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--text);
+    gap: var(--space-3);
   }
   .skill-name {
-    font-size: 13px;
+    display: block;
+    color: var(--text-hi);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .skill-where {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-mid);
   }
 </style>

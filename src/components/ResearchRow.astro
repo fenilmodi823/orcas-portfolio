@@ -8,84 +8,66 @@ interface Props {
 const { row } = Astro.props;
 ---
 
-<article class="res-row">
-  <div class="res-meta mono">
-    <span class="res-yr">{row.yr}</span>
-    <span class="res-st">{row.st}</span>
-  </div>
+<li class="res-row">
   <div class="res-body">
     <h3 class="res-title">{row.t}</h3>
     <p class="res-ab">{row.ab}</p>
-    <div class="res-tags mono">
-      {row.tags.map((tag) => (
-        <span class="res-tag">{tag}</span>
-      ))}
-    </div>
+    <p class="label res-tags">{row.tags.join(', ')}</p>
   </div>
-</article>
+  <div class="res-meta">
+    <span class="num res-yr">{row.yr}</span>
+    <span class="label">{row.st}</span>
+  </div>
+</li>
 
 <style>
   .res-row {
     display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: clamp(16px, 3vw, 40px);
-    padding: clamp(24px, 3.5vw, 36px) 0;
-    border-top: 1px solid var(--line);
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--rule);
   }
   .res-meta {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--text-lo);
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+  @media (min-width: 48rem) {
+    .res-row {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: baseline;
+    }
+    .res-meta {
+      grid-column: 1;
+      grid-row: 1;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .res-body {
+      grid-column: 2;
+      grid-row: 1;
+    }
   }
   .res-yr {
-    color: var(--cyan);
-    font-size: 12px;
-  }
-  .res-st {
-    text-transform: uppercase;
-    color: var(--text-xlo);
+    font-size: 14px;
+    color: var(--text-hi);
   }
   .res-title {
-    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-    font-weight: 300;
+    font-size: 18px;
+    font-weight: 600;
     color: var(--text-hi);
-    margin: 0 0 12px;
+    margin: 0 0 var(--space-2);
     line-height: 1.35;
   }
   .res-ab {
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.65;
-    margin: 0 0 16px;
+    margin: 0 0 var(--space-2);
     max-width: 68ch;
+    color: var(--text-mid);
   }
   .res-tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .res-tag {
-    font-size: 10px;
+    margin: 0;
     color: var(--text-lo);
-    background: rgba(232, 237, 247, 0.04);
-    border: 1px solid var(--line);
-    padding: 3px 8px;
-    border-radius: var(--r-chip);
-    letter-spacing: 0.05em;
-  }
-
-  @media (max-width: 680px) {
-    .res-row {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .res-meta {
-      flex-direction: row;
-      gap: 14px;
-      align-items: baseline;
-    }
   }
 </style>

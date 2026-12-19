@@ -1,194 +1,62 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Dock from '@/components/Dock.astro';
-import Plate from '@/components/Plate.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import Footer from '@/components/Footer.astro';
+import WorkIndex from '@/components/WorkIndex.astro';
 import RepoGrid from '@/components/RepoGrid.astro';
 import SkillColumn from '@/components/SkillColumn.astro';
 import Overlay from '@/components/Overlay.astro';
+import { ORCAS_ROW, WORK } from '@/data/work';
 import { SKILLS } from '@/data/skills';
-
-const sections = [
-  { label: 'Featured', href: '#featured' },
-  { label: 'Repositories', href: '#repositories' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-];
 ---
 
 <BaseLayout
-  title="Projects & Engineering Systems"
+  title="Projects"
   description="Orbital mechanics, space debris tracking, quantum-enhanced cryptography, and healthtech platforms by Fenil Modi."
 >
-  <Background slot="background" />
   <Nav currentPath="/projects" />
-  <Dock sections={sections} />
   <Overlay id="readme-overlay" />
 
   <main id="top">
-    <div class="wrap" style="padding-top: clamp(100px, 14vh, 140px); padding-bottom: 60px;">
-      <!-- HEADER -->
-      <header style="margin-bottom: clamp(40px, 6vw, 70px);">
-        <div class="eyebrow"><span class="mono">Engineered Systems</span></div>
-        <h1 class="page-title">Projects & Systems</h1>
-        <p class="page-lead">
-          From orbital conjunction screening and celestial body propagation to quantum cryptography and full-stack health informatics.
-        </p>
-      </header>
+    <header class="page-head wrap">
+      <h1>Projects</h1>
+      <p class="lead measure">
+        From orbital conjunction screening and celestial body propagation to quantum cryptography and full-stack health
+        informatics.
+      </p>
+    </header>
 
-      <!-- FEATURED PROJECTS -->
-      <section id="featured" class="sec" style="border-top: none; padding-top: 0;">
-        <div class="sec-head">
-          <div>
-            <span class="mono sec-tag">Core Systems</span>
-            <h2 class="sec-h2">Featured Work</h2>
-          </div>
-        </div>
+    <section id="featured" class="section wrap">
+      <h2>Selected work</h2>
+      <WorkIndex rows={[ORCAS_ROW, ...WORK]} />
+    </section>
 
-        <div class="projects-grid">
-          <ProjectCard
-            variant="feature"
-            eyebrow="Primary Research System · Team Lead since Jan 2024"
-            title="ORCAS — Orbital Risk & Conjunction Assessment System"
-            description="Predicts whether two satellites will actually collide — not just how close they'll pass — and reconstructs real historical near-misses to prove it. Began as the Space Debris Tracking System team project at Silver Oak University."
-            tag="Python · Astrodynamics · SGP4"
-            meta="Phase P1 Complete · ICSSIT 2026 Paper"
-            href="/projects/orcas"
-          />
+    <section id="repositories" class="section wrap">
+      <h2>GitHub repositories</h2>
+      <RepoGrid />
+    </section>
 
-          <ProjectCard
-            variant="tall"
-            eyebrow="Course Research Project"
-            title="Quantum-Enhanced AES Encryption"
-            description="Quantum-random key generation via Qiskit integrated into AES cipher suites. Evaluated against PRNGs with the NIST SP 800-22 statistical test suite for entropy and avalanche characteristics."
-            tag="Python · Qiskit · Cryptography"
-            meta="Completed · NIST SP 800-22 Validated"
-            href="https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption"
-          />
+    <section id="skills" class="section wrap">
+      <h2>Tools and stack</h2>
+      <div class="skills-grid">
+        {SKILLS.map((group) => (
+          <SkillColumn group={group} />
+        ))}
+      </div>
+    </section>
 
-          <ProjectCard
-            variant="half"
-            eyebrow="Healthcare Informatics"
-            title="Diablex Core"
-            description="Clinician dashboard over continuous glucose monitoring data: a live glucose stream, 70–180 mg/dL safe-zone alerts, patient records with device linking, and a patient mobile app."
-            tag="Node.js · React · MongoDB · Socket.IO"
-            meta="Nov 2025 – Feb 2026"
-            href="https://github.com/fenilmodi823/diablex-core"
-          />
-
-          <ProjectCard
-            variant="half"
-            eyebrow="Academic Repository"
-            title="University Research & Lab Archives"
-            description="Collection of computational coursework, numerical methods simulations, and machine learning labs completed during B.Tech at Silver Oak University."
-            tag="Jupyter · Python · C++"
-            meta="Academic Portfolio"
-            href="https://github.com/fenilmodi823/University"
-          />
-        </div>
-      </section>
-
-      <!-- LIVE GITHUB REPOS -->
-      <section id="repositories" class="sec">
-        <div class="sec-head">
-          <div>
-            <span class="mono sec-tag">Open Source</span>
-            <h2 class="sec-h2">GitHub Repositories</h2>
-          </div>
-        </div>
-
-        <RepoGrid />
-      </section>
-
-      <!-- SKILLS MATRIX -->
-      <section id="skills" class="sec">
-        <div class="sec-head">
-          <div>
-            <span class="mono sec-tag">Competencies</span>
-            <h2 class="sec-h2">Technical Skills & Tooling</h2>
-          </div>
-          <span class="mono sec-note">Propagators, Machine Learning, WebGL & Infrastructure</span>
-        </div>
-
-        <div class="skills-grid">
-          {SKILLS.map((group) => (
-            <SkillColumn group={group} />
-          ))}
-        </div>
-      </section>
-    </div>
-
-    <!-- FOOTER -->
-    <Plate />
+    <Footer />
   </main>
 </BaseLayout>
 
 <style>
-  .page-title {
-    font-size: clamp(2.4rem, 6vw, 4.4rem);
-    font-weight: 200;
-    letter-spacing: -0.04em;
-    color: var(--text-hi);
-    line-height: 1.05;
-    margin: 12px 0 16px;
+  .section h2 {
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
   }
-  .page-lead {
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    color: var(--text);
-    line-height: 1.6;
-    max-width: 62ch;
-    margin: 0;
-  }
-  .sec {
-    padding: clamp(40px, 6vw, 72px) 0;
-    border-top: 1px solid var(--line);
-  }
-  .sec-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    margin-bottom: clamp(28px, 4vw, 48px);
-    flex-wrap: wrap;
-  }
-  .sec-tag {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    display: block;
-    margin-bottom: 6px;
-  }
-  .sec-h2 {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 200;
-    letter-spacing: -0.03em;
-    color: var(--text-hi);
-    margin: 0;
-  }
-  .sec-note {
-    font-size: 11px;
-    color: var(--text-lo);
-    letter-spacing: 0.08em;
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(16px, 2.5vw, 28px);
-  }
-
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: clamp(16px, 2.5vw, 24px);
-  }
-
-  @media (max-width: 520px) {
-    .skills-grid {
-      grid-template-columns: 1fr;
-    }
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-8) var(--space-6);
   }
 </style>

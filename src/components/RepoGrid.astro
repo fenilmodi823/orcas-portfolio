@@ -3,146 +3,114 @@
 
 <div class="repo-section">
   <div class="repo-head">
-    <div class="mono repo-meta">
-      <span>GitHub · Public Repositories</span>
-    </div>
-    <span class="repo-stamp mono" id="repoStamp">Live API Sync</span>
+    <p class="label repo-meta">Public repositories on GitHub</p>
+    <span class="label repo-stamp" id="repoStamp">Live sync</span>
   </div>
 
-  <div class="repo-grid" id="repoGrid" data-pinned="orcas,Space-Science,Quantum-Enhanced-AES-Encryption,diablex-core,Projects">
-    <div class="mono repo-loading">Loading repositories from GitHub...</div>
-  </div>
+  <ol
+    class="repo-list"
+    id="repoGrid"
+    data-pinned="orcas,Space-Science,Quantum-Enhanced-AES-Encryption,diablex-core,Projects"
+  >
+    <li class="repo-loading label">Loading repositories from GitHub…</li>
+  </ol>
 </div>
 
 <style>
   .repo-section {
-    margin: clamp(32px, 5vw, 64px) 0;
+    margin: var(--space-5) 0 0;
   }
   .repo-head {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
     flex-wrap: wrap;
   }
   .repo-meta {
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-lo);
+    margin: 0;
   }
   .repo-stamp {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    padding: 3px 9px;
-    border-radius: var(--r-chip);
-    background: rgba(0, 229, 255, 0.08);
-    border: 1px solid rgba(0, 229, 255, 0.25);
-    color: var(--cyan);
+    color: var(--text-mid);
   }
   :global(.repo-stamp.offline) {
-    background: rgba(232, 237, 247, 0.04);
-    border-color: var(--line);
-    color: var(--text-xlo);
+    color: var(--text-lo);
   }
-
-  .repo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: clamp(14px, 2vw, 22px);
+  .repo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
   }
   .repo-loading {
-    grid-column: 1 / -1;
-    padding: 40px 0;
-    text-align: center;
-    color: var(--text-lo);
-    font-size: 12px;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--rule);
   }
-
-  :global(.repo-card) {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 20px 22px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-cell);
-    background: var(--glass-fill);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    text-decoration: none;
-    color: inherit;
-    transition: all var(--t-fast) var(--ease);
-  }
-  :global(.repo-card:hover) {
-    border-color: var(--line-hi);
-    background: rgba(14, 22, 38, 0.55);
-    transform: translateY(-2px);
-  }
-  :global(.repo-top) {
-    display: flex;
-    justify-content: space-between;
+  :global(.repo-row) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--rule);
     align-items: baseline;
-    gap: 10px;
-    margin-bottom: 8px;
+  }
+  @media (min-width: 48rem) {
+    :global(.repo-row) {
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) auto;
+      gap: var(--space-6);
+    }
   }
   :global(.repo-name) {
-    font-size: 15px;
-    font-weight: 400;
+    font-size: 16px;
+    font-weight: 600;
     color: var(--text-hi);
     margin: 0;
     word-break: break-word;
   }
+  :global(.repo-name a) {
+    text-decoration: none;
+  }
+  :global(.repo-name a:hover) {
+    text-decoration: underline;
+  }
   :global(.repo-desc) {
-    font-size: 13px;
-    color: var(--text);
+    font-size: 15px;
+    color: var(--text-mid);
     line-height: 1.55;
-    margin: 0 0 16px;
+    margin: 0;
   }
   :global(.repo-foot) {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    font-size: 11px;
-    color: var(--text-lo);
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
+    gap: var(--space-3);
+    font-size: 13px;
+    color: var(--text-mid);
   }
-  :global(.repo-lang) {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  :global(.lang-dot) {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--cyan);
-  }
-  :global(.repo-stats) {
-    display: flex;
-    gap: 10px;
+  @media (min-width: 48rem) {
+    :global(.repo-foot) {
+      justify-content: flex-end;
+    }
   }
   :global(.repo-btn) {
     background: none;
     border: 0;
     cursor: pointer;
-    font-family: inherit;
-    color: var(--cyan);
-    font-size: 11px;
+    font: 600 13px/1 var(--font-text);
+    color: var(--orca-cyan);
     padding: 0;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 0.18em;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
   }
-
-  @media (max-width: 480px) {
-    .repo-grid {
-      grid-template-columns: 1fr;
-    }
-    :global(.repo-card) {
-      padding: 16px 16px;
+  @media (pointer: coarse) {
+    :global(.repo-btn) {
+      min-height: 44px;
+      min-width: 44px;
+      justify-content: center;
     }
   }
 </style>
@@ -151,47 +119,61 @@
   import { fetchPinnedRepos } from '@/lib/github';
   import { esc } from '@/lib/markdown';
 
-  const grid = document.getElementById('repoGrid');
-  const stamp = document.getElementById('repoStamp');
+  function initRepoGrid() {
+    const grid = document.getElementById('repoGrid');
+    const stamp = document.getElementById('repoStamp');
+    if (!grid || grid.dataset.loaded === '1') return;
+    grid.dataset.loaded = '1';
 
-  if (grid) {
-    const pinned = (grid.dataset.pinned || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const pinned = (grid.dataset.pinned || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
 
     fetchPinnedRepos('fenilmodi823', pinned).then(({ repos, source }) => {
       if (stamp) {
         if (source === 'offline-snapshot') {
-          stamp.textContent = 'Offline snapshot · API unreachable';
+          stamp.textContent = 'Offline snapshot, API unreachable';
           stamp.classList.add('offline');
         } else {
-          stamp.textContent = 'Live GitHub Sync';
+          stamp.textContent = 'Live GitHub sync';
         }
       }
 
       grid.innerHTML = repos
         .map(
           (r) => `
-          <div class="repo-card">
-            <div>
-              <div class="repo-top">
-                <h4 class="repo-name">${esc(r.name)}</h4>
-              </div>
-              <p class="repo-desc">${esc(r.description || 'Public repository by Fenil Modi.')}</p>
+          <li class="repo-row">
+            <h3 class="repo-name">
+              <a class="tap" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+            </h3>
+            <p class="repo-desc">${esc(r.description || 'Public repository by Fenil Modi.')}</p>
+            <div class="repo-foot">
+              <span class="label">${esc(r.language || 'Code')}</span>
+              <span><span class="num">${r.stars}</span> stars</span>
+              <span><span class="num">${r.forks}</span> forks</span>
+              <button
+                type="button"
+                class="repo-btn"
+                data-repo-name="${esc(r.name)}"
+                data-repo-url="${esc(r.url)}"
+              >README</button>
             </div>
-            <div class="repo-foot mono">
-              <span class="repo-lang">
-                <span class="lang-dot"></span>
-                <span>${esc(r.language || 'Code')}</span>
-              </span>
-              <div class="repo-stats">
-                <span>★ ${r.stars}</span>
-                <span>⑂ ${r.forks}</span>
-                <button class="repo-btn" onclick="window.openReadmeOverlay && window.openReadmeOverlay('${esc(r.name)}', '${esc(r.url)}')">README</button>
-              </div>
-            </div>
-          </div>
+          </li>
         `,
         )
         .join('');
+
+      grid.querySelectorAll<HTMLButtonElement>('.repo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.repoName || '';
+          const url = btn.dataset.repoUrl || '';
+          if (window.openReadmeOverlay) window.openReadmeOverlay(name, url);
+        });
+      });
     });
   }
+
+  initRepoGrid();
+  document.addEventListener('astro:page-load', initRepoGrid);
 </script>

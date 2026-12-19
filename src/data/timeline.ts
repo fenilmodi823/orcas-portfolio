@@ -32,7 +32,7 @@ export const TIMELINE: TimelineEntry[] = [
   },
   {
     yr: 'Aug 2026',
-    t: 'Paper published · B.Tech complete',
+    t: 'Paper published, B.Tech complete',
     d: 'Indexed in IEEE Xplore, pp. 1957–1962. Coursework and examinations completed; degree conferral pending.',
   },
   {

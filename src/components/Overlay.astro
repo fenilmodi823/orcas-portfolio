@@ -10,10 +10,10 @@ const { id = 'readme-overlay' } = Astro.props;
   <div class="ov-scrim" data-close></div>
   <div class="ov-panel">
     <div class="ov-top">
-      <span class="ov-kind" id="ovKind">README</span>
-      <h3 class="ov-title" id="ovTitle">Repository preview</h3>
-      <button class="ov-x" data-close aria-label="Close dialog">
-        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+      <h2 class="ov-title" id="ovTitle">Repository preview</h2>
+      <span class="ov-kind label" id="ovKind">README</span>
+      <button type="button" class="ov-x tap" data-close aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -24,232 +24,50 @@ const { id = 'readme-overlay' } = Astro.props;
 </div>
 
 <style>
-  .ov {
-    position: fixed;
-    inset: 0;
-    z-index: 120;
-    display: none;
-  }
-  .ov.open {
-    display: block;
-  }
+  .ov { position: fixed; inset: 0; z-index: 120; display: none; }
+  .ov.open { display: block; }
   .ov-scrim {
-    position: absolute;
-    inset: 0;
-    background: rgba(2, 4, 9, 0.62);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    opacity: 0;
-    transition: opacity var(--t-base) var(--ease);
+    position: absolute; inset: 0;
+    background: color-mix(in srgb, var(--void) 70%, transparent);
+    opacity: 0; transition: opacity var(--motion-panel) ease-out;
   }
-  .ov.in .ov-scrim {
-    opacity: 1;
-  }
+  .ov.in .ov-scrim { opacity: 1; }
   .ov-panel {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: min(96vw, 1080px);
-    height: min(94svh, 1000px);
-    display: flex;
-    flex-direction: column;
-    background: rgba(9, 14, 26, 0.72);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    border: 1px solid var(--glass-edge);
-    border-radius: var(--r-modal);
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(16px) scale(0.994);
-    transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+    position: absolute; inset: 0; margin: auto;
+    width: min(96vw, 68rem); height: min(94svh, 62rem);
+    display: flex; flex-direction: column;
+    background: var(--abyss); border: 1px solid var(--rule); border-radius: var(--radius-panel);
+    overflow: hidden; opacity: 0; transform: translateY(16px);
+    transition: opacity var(--motion-panel) ease-out, transform var(--motion-panel) ease-out;
   }
-  .ov.in .ov-panel {
-    opacity: 1;
-    transform: none;
-  }
+  .ov.in .ov-panel { opacity: 1; transform: none; }
   .ov-top {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 16px 20px 16px 24px;
-    border-bottom: 1px solid var(--line);
-    flex: none;
+    display: flex; align-items: center; gap: var(--space-4);
+    padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--rule); flex: none;
   }
-  .ov-kind {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    flex: none;
-  }
+  .ov-kind { color: var(--orca-cyan); flex: none; }
   .ov-title {
-    flex: 1;
-    min-width: 0;
-    font-size: 15px;
-    color: var(--text-hi);
-    font-weight: 300;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin: 0;
+    flex: 1; min-width: 0; font-size: 16px; color: var(--text-hi); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;
   }
   .ov-x {
-    width: 34px;
-    height: 34px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    border-radius: var(--r-pill);
-    border: 1px solid var(--line);
-    background: none;
-    color: var(--text-lo);
-    cursor: pointer;
-    transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    width: 34px; height: 34px; flex: none; justify-content: center;
+    border-radius: var(--radius-control); border: 1px solid var(--rule);
+    background: transparent; color: var(--text-mid); cursor: pointer;
+    transition: color var(--dur-short) ease-out, border-color var(--dur-short) ease-out;
   }
-  .ov-x:hover {
-    color: var(--text-hi);
-    border-color: var(--line-hi);
-  }
-  .ov-body {
-    flex: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: clamp(22px, 3.4vw, 48px);
-  }
-  .ov-body:focus {
-    outline: none;
-  }
-
-  /* Document styles */
-  :global(.doc) {
-    max-width: 74ch;
-    margin: 0 auto;
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.72;
-  }
-  :global(.doc > *:first-child) {
-    margin-top: 0;
-  }
-  :global(.doc h1) {
-    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-    font-weight: 200;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--text-hi);
-    margin: 0 0 18px;
-  }
-  :global(.doc h2) {
-    font-size: clamp(1.15rem, 2vw, 1.5rem);
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    color: var(--text-hi);
-    margin: 44px 0 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-  :global(.doc h3) {
-    font-size: 1.02rem;
-    font-weight: 400;
-    color: var(--text-hi);
-    margin: 30px 0 10px;
-  }
-  :global(.doc p) {
-    margin: 0 0 16px;
-  }
-  :global(.doc ul),
-  :global(.doc ol) {
-    margin: 0 0 18px;
-    padding-left: 20px;
-  }
-  :global(.doc li) {
-    margin: 0 0 7px;
-  }
-  :global(.doc a) {
-    color: var(--cyan);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
-  }
-  :global(.doc a:hover) {
-    border-bottom-color: var(--cyan);
-  }
-  :global(.doc code) {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.86em;
-    background: rgba(232, 237, 247, 0.06);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 1.5px 5px;
-    color: var(--text-hi);
-  }
-  :global(.doc pre) {
-    background: rgba(3, 6, 13, 0.62);
-    border: 1px solid var(--line);
-    border-radius: var(--r-cell);
-    padding: 16px 18px;
-    overflow-x: auto;
-    margin: 0 0 20px;
-  }
-  :global(.doc pre code) {
-    background: none;
-    border: 0;
-    padding: 0;
-    font-size: 12.5px;
-    line-height: 1.65;
-    color: var(--text);
-  }
-  :global(.doc blockquote) {
-    margin: 0 0 20px;
-    padding: 2px 0 2px 18px;
-    border-left: 2px solid rgba(0, 229, 255, 0.34);
-    color: var(--text-lo);
-  }
-  :global(.doc hr) {
-    border: 0;
-    border-top: 1px solid var(--line);
-    margin: 32px 0;
-  }
-  :global(.doc table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 0 0 20px;
-    font-size: 13.5px;
-  }
-  :global(.doc th),
-  :global(.doc td) {
-    text-align: left;
-    padding: 9px 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  :global(.doc th) {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-lo);
-    font-weight: 400;
-  }
-
-  @media (max-width: 720px) {
-    .ov-panel {
-      width: 100vw;
-      height: 100svh;
-      border-radius: 0;
-      border: 0;
-    }
-    .ov-top {
-      padding: 14px 16px;
-      gap: 12px;
-    }
-    .ov-body {
-      padding: 20px 16px;
-    }
+  .ov-x:hover { color: var(--text-hi); border-color: var(--text-lo); }
+  .ov-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: clamp(1.25rem, 3.4vw, 3rem); }
+  .ov-body:focus { outline: none; }
+  @media (max-width: 47.99rem) {
+    .ov-panel { width: 100%; height: 100svh; border-radius: 0; border: 0; }
+    .ov-top { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
+    .ov-body { padding: var(--space-5) var(--space-4); }
   }
 </style>
 
 <script>
-  import { renderMarkdown } from '@/lib/markdown';
+  import { esc, renderMarkdown } from '@/lib/markdown';
 
   declare global {
     interface Window {
@@ -265,6 +83,7 @@ const { id = 'readme-overlay' } = Astro.props;
   let kind: HTMLElement | null = null;
   let lastFocus: HTMLElement | null = null;
   let isOpen = false;
+  let closeTimer: number | undefined;
 
   function trap(e: KeyboardEvent) {
     if (!isOpen) return;
@@ -291,6 +110,10 @@ const { id = 'readme-overlay' } = Astro.props;
 
   function show(k: string, t: string, html: string) {
     if (!el || !body || !title || !kind) return;
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
     lastFocus = document.activeElement as HTMLElement;
     kind.textContent = k;
     title.textContent = t;
@@ -309,50 +132,66 @@ const { id = 'readme-overlay' } = Astro.props;
     window.addEventListener('keydown', trap, true);
   }
 
+  function resetImmediate() {
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
+    if (isOpen) {
+      isOpen = false;
+      window.removeEventListener('keydown', trap, true);
+      document.body.style.overflow = '';
+    }
+    if (el && body) {
+      el.classList.remove('in', 'open');
+      el.hidden = true;
+      body.innerHTML = '';
+    }
+  }
+
   function close() {
-    if (!isOpen || !el || !body) return;
+    if (!isOpen) return;
     isOpen = false;
-    el.classList.remove('in');
     window.removeEventListener('keydown', trap, true);
     document.body.style.overflow = '';
-    // Matches --t-base (see tokens.css) — the CSS transition on .ov-panel/.ov-scrim.
-    // Clearing sooner cuts the fade-out off mid-motion.
-    setTimeout(() => {
+    if (!el || !body) return;
+    el.classList.remove('in');
+    closeTimer = window.setTimeout(() => {
+      closeTimer = undefined;
       if (el && body) {
         el.classList.remove('open');
         el.hidden = true;
         body.innerHTML = '';
       }
-    }, 380);
+    }, 320);
     if (lastFocus && typeof lastFocus.focus === 'function') {
       lastFocus.focus();
     }
   }
+
+  window.closeOverlay = close;
 
   window.openDocOverlay = (k: string, t: string, markdown: string) => {
     show(k, t, `<article class="doc">${renderMarkdown(markdown)}</article>`);
   };
 
   window.openReadmeOverlay = async (repoName: string, repoUrl: string) => {
-    show('README', repoName, '<div style="padding:60px 0;text-align:center;color:var(--text-lo)" class="mono">Fetching README from GitHub...</div>');
+    show('README', repoName, '<p class="label">Fetching README from GitHub…</p>');
     try {
       const rawUrl = `${repoUrl.replace('github.com', 'raw.githubusercontent.com')}/HEAD/README.md`;
       const res = await fetch(rawUrl);
-      if (res.ok) {
-        const text = await res.text();
-        if (body) {
-          body.innerHTML = `<article class="doc">${renderMarkdown(text)}</article>`;
-          body.scrollTop = 0;
-        }
-      } else {
-        throw new Error('Not found');
+      if (!res.ok) throw new Error('Not found');
+      const text = await res.text();
+      if (body) {
+        body.innerHTML = `<article class="doc">${renderMarkdown(text)}</article>`;
+        body.scrollTop = 0;
       }
     } catch {
       if (body) {
         body.innerHTML = `
-          <div style="padding:40px 0;text-align:center;">
-            <p class="mono" style="color:var(--text-lo);margin-bottom:12px;">Could not load live README from GitHub.</p>
-            <p><a href="${repoUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">View ${repoName} directly on GitHub →</a></p>
+          <div>
+            <p class="label">Could not load live README from GitHub.</p>
+            <p><a href="${esc(repoUrl)}" target="_blank" rel="noopener">View ${esc(repoName)} on GitHub</a></p>
           </div>
         `;
       }
@@ -364,7 +203,6 @@ const { id = 'readme-overlay' } = Astro.props;
     body = document.getElementById('ovBody');
     title = document.getElementById('ovTitle');
     kind = document.getElementById('ovKind');
-
     if (el) {
       el.querySelectorAll('[data-close]').forEach((btn) => {
         btn.removeEventListener('click', close);
@@ -373,10 +211,7 @@ const { id = 'readme-overlay' } = Astro.props;
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initOverlay);
-  } else {
-    initOverlay();
-  }
+  initOverlay();
+  document.addEventListener('astro:before-swap', resetImmediate);
   document.addEventListener('astro:page-load', initOverlay);
 </script>

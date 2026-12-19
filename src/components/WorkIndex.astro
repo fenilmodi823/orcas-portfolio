@@ -1,0 +1,81 @@
+---
+import type { WorkRow } from '@/data/work';
+
+interface Props {
+  rows: WorkRow[];
+}
+
+const { rows } = Astro.props;
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<ol class="work-index">
+  {rows.map((row) => (
+    <li class="work-row">
+      <a
+        class="work-name tap"
+        href={row.href}
+        target={isExternal(row.href) ? '_blank' : undefined}
+        rel={isExternal(row.href) ? 'noopener' : undefined}
+      >
+        {row.name}
+      </a>
+      <p class="work-line">{row.line}</p>
+      <div class="work-meta">
+        <span class="num">{row.when}</span>
+        <span class="label">{row.status}</span>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .work-index {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .work-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  @media (min-width: 48rem) {
+    .work-row {
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr) minmax(9rem, auto);
+      gap: var(--space-6);
+    }
+  }
+  .work-name {
+    color: var(--text-hi);
+    font-weight: 600;
+    text-decoration: none;
+    justify-self: start;
+  }
+  .work-name:hover {
+    text-decoration: underline;
+  }
+  .work-line {
+    margin: 0;
+    color: var(--text-mid);
+  }
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+  @media (min-width: 48rem) {
+    .work-meta {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-1);
+      text-align: right;
+    }
+  }
+</style>

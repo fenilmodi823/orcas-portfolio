@@ -1,0 +1,62 @@
+---
+import type { Figure } from '@/data/proofs';
+
+interface Props {
+  figures: Figure[];
+  sourcesNote?: string;
+}
+
+const {
+  figures,
+  sourcesNote = 'Sources: the ORCAS golden test, the paper and CelesTrak SOCRATES.',
+} = Astro.props;
+---
+
+<dl class="figure-row">
+  {figures.map((f) => (
+    <div class="figure-cell">
+      <dt class="label">{f.label}</dt>
+      <dd class="num figure-val">{f.value}</dd>
+    </div>
+  ))}
+</dl>
+{sourcesNote && <p class="figure-sources">{sourcesNote}</p>}
+
+<style>
+  .figure-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5) var(--space-6);
+    margin: var(--space-6) 0 var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 48rem) {
+    .figure-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .figure-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .figure-cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .figure-val {
+    margin: 0;
+    font: var(--t-num-lead);
+    color: var(--text-hi);
+  }
+  .figure-sources {
+    margin: var(--space-3) 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-lo);
+  }
+</style>

@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Footer from '@/components/Footer.astro';
+import Plate from '@/components/Plate.astro';
 ---
 
 <BaseLayout title="Not Found" description="Nothing tracked at this address.">
+  <Background slot="background" />
   <Nav currentPath="/404" />
 
   <main id="top" class="not-found wrap">
@@ -20,12 +22,12 @@ import Footer from '@/components/Footer.astro';
     </div>
   </main>
 
-  <Footer />
+  <Plate />
 </BaseLayout>
 
 <style>
   .not-found {
-    padding-block: clamp(5rem, 14vh, 9rem);
+    padding-block: clamp(6.5rem, 15vh, 9.5rem);
   }
   .not-found h1 {
     margin-bottom: var(--space-4);

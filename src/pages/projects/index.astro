@@ -1,20 +1,31 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Footer from '@/components/Footer.astro';
+import Dock from '@/components/Dock.astro';
+import Plate from '@/components/Plate.astro';
 import WorkIndex from '@/components/WorkIndex.astro';
 import RepoGrid from '@/components/RepoGrid.astro';
 import SkillColumn from '@/components/SkillColumn.astro';
 import Overlay from '@/components/Overlay.astro';
 import { ORCAS_ROW, WORK } from '@/data/work';
 import { SKILLS } from '@/data/skills';
+
+const sections = [
+  { label: 'Selected work', href: '#featured' },
+  { label: 'Repositories', href: '#repositories' },
+  { label: 'Tools and stack', href: '#skills' },
+  { label: 'Plate 01 · Contact', href: '#contact' },
+];
 ---
 
 <BaseLayout
   title="Projects"
   description="Orbital mechanics, space debris tracking, quantum-enhanced cryptography, and healthtech platforms by Fenil Modi."
 >
+  <Background slot="background" />
   <Nav currentPath="/projects" />
+  <Dock sections={sections} />
   <Overlay id="readme-overlay" />
 
   <main id="top">
@@ -26,17 +37,17 @@ import { SKILLS } from '@/data/skills';
       </p>
     </header>
 
-    <section id="featured" class="section wrap">
+    <section id="featured" class="section wrap" data-sec="Selected work">
       <h2>Selected work</h2>
       <WorkIndex rows={[ORCAS_ROW, ...WORK]} />
     </section>
 
-    <section id="repositories" class="section wrap">
+    <section id="repositories" class="section wrap" data-sec="Repositories">
       <h2>GitHub repositories</h2>
       <RepoGrid />
     </section>
 
-    <section id="skills" class="section wrap">
+    <section id="skills" class="section wrap" data-sec="Tools and stack">
       <h2>Tools and stack</h2>
       <div class="skills-grid">
         {SKILLS.map((group) => (
@@ -45,7 +56,7 @@ import { SKILLS } from '@/data/skills';
       </div>
     </section>
 
-    <Footer />
+    <Plate />
   </main>
 </BaseLayout>
 

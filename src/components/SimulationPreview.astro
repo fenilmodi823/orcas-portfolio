@@ -3,7 +3,13 @@ import { Picture } from 'astro:assets';
 import homeCapture from '@/assets/captures/home.png';
 import captures from '@/assets/captures/captures.json';
 
-// The real ORCAS simulation, loaded into this window only when asked for on wide screens;
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'ORCAS live 3D simulation' } = Astro.props;
+
+// The real ORCAS simulation, loaded into this window on demand on wide screens;
 // phones (< 48rem) get a direct link to the simulation above the capture instead of an iframe.
 const SIM_URL = 'https://orcas-simulation.vercel.app/';
 const homeCap = captures.home;
@@ -12,7 +18,19 @@ const posterAlt =
   'The ORCAS simulation showing the Earth and public satellite catalogue coloured by orbit class.';
 ---
 
-<figure class="sim">
+<figure class="sim" data-sim-root>
+  <div class="sim-bar">
+    <div class="sim-status">
+      <span class="sim-dot" aria-hidden="true"></span>
+      <span class="sim-title">{heading}</span>
+      <span class="sim-pill num">SGP4 · WebGL</span>
+    </div>
+    <div class="sim-bar-actions">
+      <button type="button" class="sim-reset tap" data-sim-reset hidden>Reset window</button>
+      <a class="sim-open tap" href={SIM_URL} target="_blank" rel="noopener">Open full screen ↗</a>
+    </div>
+  </div>
+
   <div class="sim-mobile">
     <a class="sim-phone" href={SIM_URL} target="_blank" rel="noopener">Open the simulation</a>
     <div class="sim-mobile-pic">
@@ -27,22 +45,28 @@ const posterAlt =
     </div>
   </div>
 
-  <div class="sim-stage" id="simStage">
-    <Picture
-      src={homeCapture}
-      alt={posterAlt}
-      formats={['avif', 'webp']}
-      widths={[480, 800, 1200, 1600]}
-      sizes="(min-width: 64rem) 74vw, 100vw"
-      loading="lazy"
-      class="sim-poster"
-    />
-    <button type="button" class="btn btn-primary sim-launch" id="simLaunch">
-      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-        <path d="M7 4l13 8-13 8z" fill="currentColor"></path>
-      </svg>
-      Launch live simulation
-    </button>
+  <div class="sim-stage" id="simStage" data-sim-stage>
+    <div class="sim-poster-wrap" data-sim-poster>
+      <Picture
+        src={homeCapture}
+        alt={posterAlt}
+        formats={['avif', 'webp']}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 64rem) 78vw, 100vw"
+        loading="lazy"
+        class="sim-poster"
+      />
+      <div class="sim-scrim" aria-hidden="true"></div>
+      <div class="sim-cta">
+        <button type="button" class="btn btn-primary sim-launch" id="simLaunch" data-sim-launch>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M7 4l13 8-13 8z" fill="currentColor"></path>
+          </svg>
+          Launch live simulation
+        </button>
+        <span class="sim-hint label">Interactive 3D Earth, live satellite catalogue &amp; screened passes inside this window</span>
+      </div>
+    </div>
   </div>
 
   <figcaption class="sim-foot">
@@ -56,11 +80,71 @@ const posterAlt =
 
 <style>
   .sim {
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-cell);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-panel);
     overflow: hidden;
-    background: var(--abyss);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: var(--glass-shadow);
     margin: var(--space-5) 0 0;
+  }
+  .sim-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--abyss) 78%, transparent);
+  }
+  .sim-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sim-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--nominal);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--nominal) 75%, transparent);
+    flex: none;
+  }
+  .sim-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-hi);
+  }
+  .sim-pill {
+    font-size: 11px;
+    color: var(--orca-cyan);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--orca-cyan) 34%, transparent);
+    background: color-mix(in srgb, var(--orca-cyan) 10%, transparent);
+  }
+  .sim-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .sim-reset {
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    color: var(--text-mid);
+    font: 500 12px/16px var(--font-text);
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: color var(--dur-short) var(--ease-quick), border-color var(--dur-short) var(--ease-quick);
+  }
+  .sim-reset:hover {
+    color: var(--text-hi);
+    border-color: var(--text-lo);
   }
   .sim-mobile {
     display: none;
@@ -94,8 +178,12 @@ const posterAlt =
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    min-height: 22rem;
+    min-height: 24rem;
     background: var(--void);
+  }
+  .sim-poster-wrap {
+    position: absolute;
+    inset: 0;
   }
   .sim-stage :global(picture),
   .sim-stage :global(img),
@@ -110,17 +198,40 @@ const posterAlt =
   .sim-stage :global(img) {
     object-fit: cover;
     object-position: center;
-    opacity: 0.78;
+    opacity: 0.82;
   }
-  .sim-launch {
+  .sim-scrim {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--void) 34%, transparent) 0%,
+      color-mix(in srgb, var(--void) 64%, transparent) 100%
+    );
+    pointer-events: none;
+  }
+  .sim-cta {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    text-align: center;
     z-index: 2;
   }
-  .sim-launch:active {
-    transform: translate(-50%, calc(-50% + 1px));
+  .sim-launch {
+    box-shadow: 0 0 28px color-mix(in srgb, var(--orca-cyan) 32%, transparent);
+  }
+  .sim-hint {
+    color: var(--text-hi);
+    background: var(--glass-fill-raised);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    max-width: 44ch;
   }
   .sim-foot {
     display: flex;
@@ -136,10 +247,15 @@ const posterAlt =
     max-width: 68ch;
   }
   .sim-open {
-    color: var(--text-hi);
-    font-size: 14px;
+    color: var(--orca-cyan);
+    font-size: 13.5px;
     font-weight: 600;
+    text-decoration: none;
     white-space: nowrap;
+  }
+  .sim-open:hover {
+    color: var(--orca-glow);
+    text-decoration: underline;
   }
   @media (max-width: 47.99rem) {
     .sim-stage {
@@ -153,18 +269,41 @@ const posterAlt =
 
 <script>
   function initSimulationPreview() {
-    const stage = document.getElementById('simStage');
-    const launch = document.getElementById('simLaunch');
-    if (!stage || !launch || launch.dataset.bound) return;
-    launch.dataset.bound = '1';
-    launch.addEventListener('click', () => {
-      if (window.matchMedia('(max-width: 47.99rem)').matches) return;
-      const frame = document.createElement('iframe');
-      frame.src = 'https://orcas-simulation.vercel.app/';
-      frame.title = 'ORCAS simulation';
-      frame.allow = 'fullscreen';
-      stage.replaceChildren(frame);
-      frame.focus();
+    document.querySelectorAll<HTMLElement>('[data-sim-root]').forEach((root) => {
+      if (root.dataset.bound) return;
+      root.dataset.bound = '1';
+
+      const stage = root.querySelector<HTMLElement>('[data-sim-stage]');
+      const launch = root.querySelector<HTMLButtonElement>('[data-sim-launch]');
+      const poster = root.querySelector<HTMLElement>('[data-sim-poster]');
+      const reset = root.querySelector<HTMLButtonElement>('[data-sim-reset]');
+      if (!stage || !launch || !poster) return;
+
+      let activeFrame: HTMLIFrameElement | null = null;
+
+      launch.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 47.99rem)').matches) return;
+        if (activeFrame) return;
+        const frame = document.createElement('iframe');
+        frame.src = 'https://orcas-simulation.vercel.app/';
+        frame.title = 'ORCAS live 3D simulation';
+        frame.allow = 'fullscreen';
+        poster.hidden = true;
+        stage.appendChild(frame);
+        activeFrame = frame;
+        if (reset) reset.hidden = false;
+        frame.focus();
+      });
+
+      reset?.addEventListener('click', () => {
+        if (activeFrame) {
+          activeFrame.remove();
+          activeFrame = null;
+        }
+        poster.hidden = false;
+        reset.hidden = true;
+        launch.focus();
+      });
     });
   }
 

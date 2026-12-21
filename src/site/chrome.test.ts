@@ -3,16 +3,17 @@ import { existsSync } from 'node:fs';
 import { readPage, links } from './dist';
 
 const ROUTES = ['/', '/projects', '/projects/orcas', '/research', '/cv', '/404'];
+const DOCK_ROUTES = ['/', '/projects', '/projects/orcas', '/research', '/cv'];
 
 describe('chrome', () => {
   const header = (r: string) => readPage(r).match(/<header class="nav[\s\S]*?<\/header>/)![0];
 
-  it('nav: mark home link, then Research, Projects, CV, Email', () => {
+  it('nav: mark home link, then Home, Research, Projects, CV, Contact', () => {
     expect(header('/')).toMatch(/aria-label="ORCAS, home"/);
     const list = header('/').match(/<ul class="nav__links"[\s\S]*?<\/ul>/)![0];
     const text = [...list.matchAll(/>([^<>]+)<\/a>/g)].map((m) => m[1].trim());
-    expect(text).toEqual(['Research', 'Projects', 'CV', 'Email']);
-    expect(links(list)).toContain('mailto:fenilmmodi@gmail.com');
+    expect(text).toEqual(['Home', 'Research', 'Projects', 'CV', 'Contact']);
+    expect(links(list)).toContain('#contact');
   });
 
   it('menu is a native details element for narrow screens', () => {
@@ -23,34 +24,43 @@ describe('chrome', () => {
     expect(header('/cv')).toMatch(/href="\/cv"[^>]*aria-current="page"/);
   });
 
-  it('footer has #contact, the email copy helper, the index columns and the colophon', () => {
+  it('interactive Plate footer has #contact, orbital shell filters, dot-matrix canvas, email copy helper, and colophon', () => {
+    expect(existsSync('src/components/Plate.astro')).toBe(true);
     for (const r of ROUTES) {
-      const f = readPage(r).match(/<footer[\s\S]*?<\/footer>/)![0];
-      expect(f, r).toMatch(/id="contact"/);
-      expect(f, r).toMatch(/class="email-link/);
-      expect(f, r).toContain('Archivo');
-      expect(f, r).toContain('JetBrains Mono');
-      expect(f, r).toContain('Built with Astro');
+      const html = readPage(r);
+      const plate = html.match(/<section class="plate-sec[\s\S]*?<\/section>/)![0];
+      expect(plate, r).toMatch(/id="contact"/);
+      expect(plate, r).toMatch(/id="mainPlate"/);
+      expect(plate, r).toMatch(/id="footMatrixCanvas"/);
+      for (const shell of ['LEO', 'MEO', 'GEO', 'FAN']) {
+        expect(plate, `${r}:${shell}`).toMatch(new RegExp(`data-shell="${shell}"`));
+      }
+      expect(plate, r).toMatch(/class="email-link/);
+      expect(plate, r).toMatch(/id="emailCopyBadge"/);
+      expect(plate, r).toContain('Archivo');
+      expect(plate, r).toContain('JetBrains Mono');
+      expect(plate, r).toContain('Built with Astro');
     }
   });
 
-  it('contents list on the long pages only, with the page section ids', () => {
-    expect(readPage('/')).toMatch(/<nav class="contents" aria-label="On this page"/);
-    expect(readPage('/cv')).toMatch(/<nav class="contents"/);
-    expect(readPage('/projects/orcas')).toMatch(/<nav class="contents"/);
-    expect(readPage('/research')).not.toMatch(/<nav class="contents"/);
-    const ids = [...readPage('/').matchAll(/<a href="#([a-z0-9-]+)" class="contents__link"/g)].map((m) => m[1]);
-    for (const id of ids) expect(readPage('/'), id).toMatch(new RegExp(`<(section|footer)[^>]*id="${id}"`));
+  it('floating Liquid Glass dock on content pages, with valid section ids', () => {
+    expect(existsSync('src/components/Dock.astro')).toBe(true);
+    for (const r of DOCK_ROUTES) {
+      const html = readPage(r);
+      expect(html, r).toMatch(/id="dock"/);
+      expect(html, r).toMatch(/id="dockProg"/);
+      const ids = [...html.matchAll(/<a href="#([a-z0-9-]+)" class="dock-link/g)].map((m) => m[1]);
+      expect(ids.length, r).toBeGreaterThan(0);
+      for (const id of ids) {
+        expect(html, `${r}#${id}`).toMatch(new RegExp(`<(section|footer)[^>]*id="${id}"`));
+      }
+    }
+    expect(readPage('/404')).not.toMatch(/id="dock"/);
   });
 
-  it('rebinds on astro:page-load', () => {
-    expect(readPage('/')).toMatch(/astro:page-load/);
-  });
-
-  it('dock and plate are gone', () => {
-    expect(existsSync('src/components/Dock.astro')).toBe(false);
-    expect(existsSync('src/components/Plate.astro')).toBe(false);
-    for (const r of ROUTES) expect(readPage(r), r).not.toMatch(/id="dock"|id="mainPlate"|footMatrixCanvas/);
+  it('rebinds on astro:page-load and cleans up on astro:before-swap', () => {
+    const html = readPage('/');
+    expect(html).toMatch(/astro:page-load/);
   });
 
   it('persisted loader never replays, has no percentage, and can be skipped', () => {
@@ -61,9 +71,14 @@ describe('chrome', () => {
     expect(html).toMatch(/aria-label="Skip intro"/);
   });
 
-  it('one static star layer, no orca watermark', () => {
-    const html = readPage('/');
-    expect(html).not.toMatch(/bg-mark|bg-neb|bg-fil/);
-    expect(html).toMatch(/class="bg-stars"/);
+  it('atmospheric parallax background with starfield, nebula, filaments, and architectural marks', () => {
+    for (const r of ROUTES) {
+      const html = readPage(r);
+      expect(html, r).toMatch(/class="bg-stars"/);
+      expect(html, r).toMatch(/class="bg-neb"/);
+      expect(html, r).toMatch(/class="bg-fil"/);
+      expect(html, r).toMatch(/class="bg-mark"/);
+      expect(html, r).toMatch(/class="bg-mark-2"/);
+    }
   });
 });

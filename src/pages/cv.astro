@@ -3,9 +3,10 @@ import { getEntry, render } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Contents from '@/components/Contents.astro';
-import Footer from '@/components/Footer.astro';
+import Dock from '@/components/Dock.astro';
+import Plate from '@/components/Plate.astro';
 
 const resumeDoc = await getEntry('docs', 'resume');
 const cvDoc = await getEntry('docs', 'cv');
@@ -19,19 +20,19 @@ const hasResumePdf = fs.existsSync(resumePdfPath);
 const hasCvPdf = fs.existsSync(cvPdfPath);
 
 const sections = [
-  { id: 'resume', label: 'Résumé' },
-  { id: 'cv', label: 'Curriculum Vitae' },
-  { id: 'contact', label: 'Contact' },
+  { label: 'Résumé', href: '#resume' },
+  { label: 'Curriculum Vitae', href: '#cv' },
+  { label: 'Plate 01 · Contact', href: '#contact' },
 ];
 ---
 
 <BaseLayout
   title="Curriculum Vitae"
   description="Academic background, publications, technical competencies, and research experience of Fenil Modi."
-  contents
 >
+  <Background slot="background" />
   <Nav currentPath="/cv" />
-  <Contents sections={sections} />
+  <Dock sections={sections} />
 
   <main id="top">
     <header class="page-head wrap">
@@ -61,7 +62,7 @@ const sections = [
     </header>
 
     {ResumeContent && (
-      <section id="resume" class="section wrap">
+      <section id="resume" class="section wrap" data-sec="Résumé">
         <h2>Résumé</h2>
         <div class="doc measure">
           <ResumeContent />
@@ -70,7 +71,7 @@ const sections = [
     )}
 
     {CvContent && (
-      <section id="cv" class="section wrap">
+      <section id="cv" class="section wrap" data-sec="Curriculum Vitae">
         <h2>Curriculum Vitae</h2>
         <div class="doc measure">
           <CvContent />
@@ -78,7 +79,7 @@ const sections = [
       </section>
     )}
 
-    <Footer />
+    <Plate />
   </main>
 </BaseLayout>
 
@@ -96,13 +97,11 @@ const sections = [
       color-scheme: light;
     }
     :global(.nav),
-    :global(.contents),
-    :global(.footer),
+    :global(.dock),
+    :global(.bg),
+    :global(.plate-sec),
     .pdf-downloads {
       display: none;
-    }
-    :global(.has-contents main) {
-      padding-left: 0;
     }
     :global(body) {
       background: Canvas;

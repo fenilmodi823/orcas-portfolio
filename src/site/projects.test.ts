@@ -31,7 +31,7 @@ describe('/projects (spec §6.3, §6.6, §9.1 #6)', () => {
     expect(pv.where).toBe('2025 prototype');
   });
 
-  it('keeps the repo grid and its README overlay, with no glass', () => {
+  it('keeps the repo grid and its README overlay', () => {
     const p = readPage('/projects');
     expect(p).toMatch(/id="readme-overlay"/);
     expect(p).toMatch(/id="repositories"/);

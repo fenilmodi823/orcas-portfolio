@@ -2,10 +2,11 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Contents from '@/components/Contents.astro';
-import Footer from '@/components/Footer.astro';
+import Dock from '@/components/Dock.astro';
+import Plate from '@/components/Plate.astro';
 import Capture from '@/components/Capture.astro';
 import FigureRow from '@/components/FigureRow.astro';
+import SimulationPreview from '@/components/SimulationPreview.astro';
 import WorkIndex from '@/components/WorkIndex.astro';
 import { LINKS } from '@/data/links';
 import { TIMELINE } from '@/data/timeline';
@@ -21,12 +22,13 @@ import '@/styles/home.css';
 const SIM_URL = 'https://orcas-simulation.vercel.app/';
 
 const sections = [
-  { id: '2009', label: '10 February 2009' },
-  { id: 'distance', label: 'Distance and risk' },
-  { id: 'orcas', label: 'What ORCAS is now' },
-  { id: 'work', label: 'The rest of the work' },
-  { id: 'background', label: 'Background' },
-  { id: 'contact', label: 'Contact' },
+  { label: 'Top', href: '#hero' },
+  { label: '10 February 2009', href: '#2009' },
+  { label: 'Distance and risk', href: '#distance' },
+  { label: 'ORCAS live window', href: '#orcas' },
+  { label: 'The rest of the work', href: '#work' },
+  { label: 'Background', href: '#background' },
+  { label: 'Plate 01 · Contact', href: '#contact' },
 ];
 
 const heroCap = captures['hero-close-pass'];
@@ -56,14 +58,13 @@ const personLd = {
   title="Systems that watch the sky"
   description="Fenil Modi — Space systems, orbital mechanics, probabilistic conjunction assessment, and research software."
   jsonLd={personLd}
-  contents
 >
+  <Background slot="background" />
   <Nav currentPath="/" />
-  <Contents sections={sections} />
+  <Dock sections={sections} />
 
   <main id="top">
-    <section class="hero wrap" id="hero">
-      <Background />
+    <section class="hero wrap" id="hero" data-sec="Top">
       <div class="hero-copy">
         <h1>Systems that watch the sky</h1>
         <p class="hero-sentence lead">
@@ -71,8 +72,23 @@ const personLd = {
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={SIM_URL} target="_blank" rel="noopener">Open the simulation</a>
+          <a class="tap hero-link" href="#orcas">Interactive window</a>
           <a class="tap hero-link" href={LINKS.email}>Email me</a>
           <a class="tap hero-link" href="/cv">CV</a>
+        </div>
+        <div class="hero-readout" aria-label="Live telemetry readout">
+          <div class="hero-readout__row">
+            <span class="hero-readout__k num">Epoch UTC</span>
+            <span class="hero-readout__v num" id="utcClock">--:--:--</span>
+          </div>
+          <div class="hero-readout__row">
+            <span class="hero-readout__k num">Paper</span>
+            <span class="hero-readout__v">ICSSIT 2026 (pp. 1957–1962)</span>
+          </div>
+          <div class="hero-readout__row">
+            <span class="hero-readout__k num">Status</span>
+            <span class="hero-readout__v hero-readout__v--cyan">Published on IEEE Xplore</span>
+          </div>
         </div>
       </div>
       <div class="hero-media">
@@ -85,7 +101,7 @@ const personLd = {
       </div>
     </section>
 
-    <section class="section wrap" id="2009">
+    <section class="section wrap" id="2009" data-sec="10 February 2009">
       <h2>10 February 2009</h2>
       <div class="prose-stack measure">
         <p>
@@ -98,7 +114,7 @@ const personLd = {
       <FigureRow figures={FIGURES_2009} />
     </section>
 
-    <section class="section wrap" id="distance">
+    <section class="section wrap" id="distance" data-sec="Distance and risk">
       <h2>A “safe distance” isn’t always safe.</h2>
       <div class="prose-stack measure">
         <p>
@@ -117,8 +133,12 @@ const personLd = {
       </div>
     </section>
 
-    <section class="section wrap" id="orcas">
+    <section class="section wrap" id="orcas" data-sec="ORCAS live window">
       <h2>What ORCAS is now</h2>
+      <div class="orcas-sim-wrap">
+        <SimulationPreview heading="Interactive ORCAS simulation window" />
+      </div>
+
       <div class="captures-grid">
         <Capture
           src={issPanel}
@@ -174,12 +194,12 @@ const personLd = {
       </div>
     </section>
 
-    <section class="section wrap" id="work">
+    <section class="section wrap" id="work" data-sec="The rest of the work">
       <h2>The rest of the work</h2>
       <WorkIndex rows={WORK} />
     </section>
 
-    <section class="section wrap" id="background">
+    <section class="section wrap" id="background" data-sec="Background">
       <h2>Background</h2>
       <ol class="timeline">
         {TIMELINE.map((item) => (
@@ -194,6 +214,32 @@ const personLd = {
       </ol>
     </section>
 
-    <Footer />
+    <Plate />
   </main>
 </BaseLayout>
+
+<script>
+  let clockTimer: number | undefined;
+
+  function stopHeroClock() {
+    if (clockTimer !== undefined) {
+      clearInterval(clockTimer);
+      clockTimer = undefined;
+    }
+  }
+
+  function initHeroClock() {
+    stopHeroClock();
+    const clock = document.getElementById('utcClock');
+    if (!clock) return;
+    const tick = () => {
+      clock.textContent = new Date().toISOString().slice(11, 19);
+    };
+    tick();
+    clockTimer = window.setInterval(tick, 1000);
+  }
+
+  initHeroClock();
+  document.addEventListener('astro:before-swap', stopHeroClock);
+  document.addEventListener('astro:page-load', initHeroClock);
+</script>

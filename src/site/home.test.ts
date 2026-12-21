@@ -4,21 +4,29 @@ import { readPage, links } from './dist';
 const home = () => readPage('/');
 const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([),.;:])/g, '$1');
 
-describe('home (spec §6.2)', () => {
-  it('hero: the five-word head in one colour, one short sentence, three actions', () => {
+describe('home', () => {
+  it('hero: five-word head, concise lead, actions, and live UTC telemetry readout', () => {
     const hero = home().match(/<section class="hero[\s\S]*?<\/section>/)![0];
     expect(strip(hero.match(/<h1[\s\S]*?<\/h1>/)![0]).trim()).toBe('Systems that watch the sky');
-    expect(hero.match(/<h1[\s\S]*?<\/h1>/)![0]).not.toMatch(/<span class="[^"]*accent/);
     expect(strip(hero)).toContain('I build ORCAS, software that measures collision risk as probability.');
     const actions = hero.match(/<div class="hero-actions"[\s\S]*?<\/div>/)![0];
-    expect(links(actions)).toEqual(['https://orcas-simulation.vercel.app/', 'mailto:fenilmmodi@gmail.com', '/cv']);
+    expect(links(actions)).toEqual(['https://orcas-simulation.vercel.app/', '#orcas', 'mailto:fenilmmodi@gmail.com', '/cv']);
     expect(actions).toMatch(/class="btn btn-primary[^"]*"[^>]*>Open the simulation/);
+    expect(hero).toMatch(/id="utcClock"/);
+    expect(strip(hero)).toContain('Published on IEEE Xplore');
   });
 
   it('hero picture is a real capture with a factual caption', () => {
     const hero = home().match(/<section class="hero[\s\S]*?<\/section>/)![0];
     expect(hero).toMatch(/<picture[^>]*>[\s\S]*type="image\/webp"/);
     expect(hero).toMatch(/<figcaption/);
+  });
+
+  it('embeds the interactive ORCAS simulation preview window directly on the home page', () => {
+    const orcas = home().match(/<section class="section wrap" id="orcas"[\s\S]*?<\/section>/)![0];
+    expect(orcas).toMatch(/id="simLaunch"/);
+    expect(orcas).toMatch(/id="simStage"/);
+    expect(orcas).toMatch(/class="sim-phone"[^>]*href="https:\/\/orcas-simulation\.vercel\.app\/"/);
   });
 
   it('10 February 2009: the figures, exactly', () => {
@@ -28,7 +36,7 @@ describe('home (spec §6.2)', () => {
     expect(s).not.toContain('would have flagged that collision as critical');
   });
 
-  it('why distance is not enough: approved wording (§6.5 #1 and the 2009 line)', () => {
+  it('why distance is not enough: approved honest wording', () => {
     const s = strip(home());
     expect(s).toContain('the highest collision probability that uncertainty allows (maximum P c), for every pair it screens');
     expect(s).toContain('The distance they predicted was wrong by more than half a kilometre, and nothing in it said how wrong it might be.');
@@ -40,13 +48,6 @@ describe('home (spec §6.2)', () => {
     const s = strip(home());
     expect(s).toContain('12 / 12 NASA CARA reference cases matched, worst relative difference 1.115 × 10⁻⁴');
     expect(s).toMatch(/[\d,]+ objects screened in the run completed \d{1,2} [A-Z][a-z]+ 20\d\d/);
-  });
-
-  it('no labels over headings, no card grids, no dot-joined meta', () => {
-    const h = home();
-    expect(h).not.toMatch(/class="(eyebrow|sec-tag|teaser-badge)/);
-    expect(h).not.toMatch(/timeline-card|orcas-teaser-card|work-grid/);
-    expect(strip(h.match(/<main[\s\S]*<\/main>/)![0])).not.toMatch(/ · /);
   });
 
   it('rest of the work is an index list linking out', () => {

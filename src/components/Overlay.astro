@@ -36,7 +36,11 @@ const { id = 'readme-overlay' } = Astro.props;
     position: absolute; inset: 0; margin: auto;
     width: min(96vw, 68rem); height: min(94svh, 62rem);
     display: flex; flex-direction: column;
-    background: var(--abyss); border: 1px solid var(--rule); border-radius: var(--radius-panel);
+    background: var(--glass-fill-raised);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-edge); border-radius: var(--radius-panel);
+    box-shadow: var(--glass-shadow);
     overflow: hidden; opacity: 0; transform: translateY(16px);
     transition: opacity var(--motion-panel) ease-out, transform var(--motion-panel) ease-out;
   }

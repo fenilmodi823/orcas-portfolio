@@ -74,10 +74,6 @@ a:hover { color: var(--text-hi); }
 .page-head h1 { margin-bottom: var(--space-4); }
 .page-head p { margin: 0 0 var(--space-5); }
 
-@media (min-width: 80rem) {
-  .has-contents main { padding-left: 12rem; }
-}
-
 .btn {
   display: inline-flex; align-items: center; gap: var(--space-2);
   min-height: 24px; padding: var(--space-2) var(--space-4);

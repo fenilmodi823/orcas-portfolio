@@ -70,7 +70,7 @@ a:hover { color: var(--text-hi); }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .section { padding-block: var(--section); border-top: 1px solid var(--rule); }
-.page-head { padding-top: var(--space-12); padding-bottom: var(--space-8); }
+.page-head { padding-top: clamp(5.5rem, 11vh, 7.5rem); padding-bottom: var(--space-8); }
 .page-head h1 { margin-bottom: var(--space-4); }
 .page-head p { margin: 0 0 var(--space-5); }
 

@@ -1,0 +1,360 @@
+---
+export interface SectionItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  sections?: SectionItem[];
+}
+
+const { sections = [] } = Astro.props;
+---
+
+<div class="dock show" id="dock">
+  <button class="dock-bar" id="dockBar" type="button" aria-expanded="false" aria-controls="dockPanel">
+    <svg class="dock-mark" viewBox="62 45 88 120" aria-hidden="true"><use href="#g-orca"></use></svg>
+    <span class="dock-now">
+      <span class="k num">Now</span>
+      <span class="v" id="dockNow">{sections.length > 0 ? sections[0].label : 'Index'}</span>
+    </span>
+    <span class="dock-prog" aria-hidden="true"><i id="dockProg"></i></span>
+    <svg class="dock-chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M1 6 6 1.6 11 6" />
+    </svg>
+    <span class="sr-only">Toggle section index</span>
+  </button>
+  {sections.length > 0 && (
+    <div class="dock-panel" id="dockPanel">
+      <nav class="dock-grid" id="dockGrid" aria-label="On this page">
+        {sections.map((sec, i) => (
+          <a href={sec.href} class="dock-link tap" data-index={i}>
+            <span class="n num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="t">{sec.label}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  )}
+</div>
+
+<style>
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--space-4) + var(--safe-b));
+    transform: translateX(-50%);
+    z-index: 95;
+    width: min(92vw, 520px);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    opacity: 1;
+    pointer-events: auto;
+    transition:
+      transform var(--motion-panel) var(--ease-quick),
+      border-color var(--dur-short) var(--ease-quick),
+      box-shadow var(--dur-short) var(--ease-quick);
+  }
+  .dock:hover {
+    border-color: color-mix(in srgb, var(--orca-cyan) 34%, transparent);
+    box-shadow: var(--elev-3);
+  }
+  .dock.hide {
+    transform: translateX(-50%) translateY(150%);
+    pointer-events: none;
+  }
+  .dock-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 14px 11px 16px;
+    cursor: pointer;
+    user-select: none;
+    width: 100%;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    transition: background-color var(--dur-short) var(--ease-quick);
+  }
+  .dock-bar:hover {
+    background: color-mix(in srgb, var(--text-hi) 4%, transparent);
+  }
+  .dock-mark {
+    width: 16px;
+    height: auto;
+    flex: none;
+    --orca-body: var(--orca-cyan);
+    --orca-mark: transparent;
+  }
+  .dock-now {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .dock-now .k {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    flex: none;
+  }
+  .dock-now .v {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-hi);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dock-prog {
+    width: 56px;
+    height: 3px;
+    background: color-mix(in srgb, var(--text-hi) 16%, transparent);
+    border-radius: var(--radius-pill);
+    flex: none;
+    overflow: hidden;
+    position: relative;
+  }
+  .dock-prog i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--orca-cyan);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 6px var(--orca-cyan);
+    transition: width 60ms linear;
+  }
+  .dock-chev {
+    width: 11px;
+    height: 8px;
+    flex: none;
+    color: var(--text-mid);
+    transition: transform var(--motion-panel) var(--ease-quick);
+  }
+  .dock.open .dock-chev {
+    transform: rotate(180deg);
+  }
+  .dock-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--motion-panel) var(--ease-quick);
+  }
+  .dock.open .dock-panel {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .dock-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-2) var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+  .dock-grid a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-cell);
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-short) var(--ease-quick),
+      border-color var(--dur-short) var(--ease-quick);
+  }
+  .dock-grid a:hover {
+    background: color-mix(in srgb, var(--text-hi) 6%, transparent);
+  }
+  .dock-grid a.on {
+    background: color-mix(in srgb, var(--orca-cyan) 10%, transparent);
+    border-color: color-mix(in srgb, var(--orca-cyan) 28%, transparent);
+  }
+  .dock-grid .n {
+    font-size: 11px;
+    color: var(--text-lo);
+    flex: none;
+    width: 18px;
+  }
+  .dock-grid a.on .n {
+    color: var(--orca-cyan);
+  }
+  .dock-grid .t {
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+  .dock-grid a:hover .t,
+  .dock-grid a.on .t {
+    color: var(--text-hi);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  @media (max-width: 45rem) {
+    .dock {
+      width: calc(100vw - 24px);
+      bottom: calc(12px + var(--safe-b));
+    }
+  }
+  @media (max-width: 32.5rem) {
+    .dock-grid {
+      grid-template-columns: 1fr;
+    }
+    .dock-bar {
+      padding: 9px 12px;
+      gap: 10px;
+    }
+    .dock-prog {
+      width: 42px;
+    }
+  }
+</style>
+
+<script>
+  let cleanupDock: (() => void) | null = null;
+
+  function initDock() {
+    cleanupDock?.();
+    cleanupDock = null;
+
+    const dock = document.getElementById('dock');
+    const dockBar = document.getElementById('dockBar');
+    const dockProg = document.getElementById('dockProg');
+    const dockNow = document.getElementById('dockNow');
+    const dockLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.dock-link'));
+
+    if (!dock || !dockBar) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const closeDock = () => {
+      dock.classList.remove('open');
+      dockBar.setAttribute('aria-expanded', 'false');
+    };
+
+    const onToggle = (e: MouseEvent) => {
+      e.stopPropagation();
+      const isOpen = dock.classList.toggle('open');
+      dockBar.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    const onDocClick = (e: MouseEvent) => {
+      if (dock.classList.contains('open') && !dock.contains(e.target as Node)) {
+        closeDock();
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && dock.classList.contains('open')) {
+        closeDock();
+        dockBar.focus();
+      }
+    };
+
+    dockBar.addEventListener('click', onToggle);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+
+    const linkHandlers: Array<[HTMLAnchorElement, (e: MouseEvent) => void]> = [];
+    dockLinks.forEach((link) => {
+      const handler = (e: MouseEvent) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        }
+        closeDock();
+      };
+      link.addEventListener('click', handler);
+      linkHandlers.push([link, handler]);
+    });
+
+    const sectionEls = Array.from(document.querySelectorAll<HTMLElement>('section[id], footer[id], [data-sec]'));
+    const matrixStage = document.getElementById('footMatrixStage');
+    const labelByHref = new Map(
+      dockLinks.map((l) => [l.getAttribute('href') || '', l.querySelector('.t')?.textContent?.trim() || '']),
+    );
+
+    function updateDock() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+      if (dockProg) {
+        dockProg.style.width = `${progress.toFixed(1)}%`;
+      }
+
+      // Auto-hide dock only when user reaches the interactive dot-matrix stage at the very bottom
+      if (matrixStage && !dock?.classList.contains('open')) {
+        const rect = matrixStage.getBoundingClientRect();
+        dock?.classList.toggle('hide', rect.top < window.innerHeight - 24);
+      }
+
+      for (let i = sectionEls.length - 1; i >= 0; i--) {
+        const el = sectionEls[i];
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.45) {
+          const href = `#${el.id}`;
+          if (dockNow) {
+            const heading = el.querySelector('h1, h2, h3');
+            dockNow.textContent = labelByHref.get(href) || el.dataset.sec || heading?.textContent?.trim() || el.id;
+          }
+          dockLinks.forEach((link) => {
+            link.classList.toggle('on', link.getAttribute('href') === href);
+          });
+          break;
+        }
+      }
+    }
+
+    let raf = 0;
+    const onScroll = () => {
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          updateDock();
+          raf = 0;
+        });
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateDock, { passive: true });
+    updateDock();
+
+    cleanupDock = () => {
+      dockBar.removeEventListener('click', onToggle);
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+      for (const [link, handler] of linkHandlers) {
+        link.removeEventListener('click', handler);
+      }
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateDock);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }
+
+  initDock();
+  document.addEventListener('astro:before-swap', () => {
+    cleanupDock?.();
+    cleanupDock = null;
+  });
+  document.addEventListener('astro:page-load', initDock);
+</script>

@@ -13,25 +13,28 @@ function files(dir: string, out: string[] = []): string[] {
 const SRC = files('src');
 const read = (p: string) => readFileSync(p, 'utf8');
 
-describe('the Stage B system', () => {
+describe('the design token system', () => {
   it('tokens.css is the simulation copy, with its source line', () => {
     const t = read('src/styles/tokens.css');
-    expect(t.split('\n')[0]).toMatch(/^\/\* Copied from orcas\/frontend\/src\/styles\/tokens\.css at [0-9a-f]{7,40}\. Edit there, then copy\. \*\/$/);
+    expect(t.split(/\r?\n/)[0]).toMatch(/^\/\* Copied from orcas\/frontend\/src\/styles\/tokens\.css at [0-9a-f]{7,40}\. Edit there, then copy\. \*\/$/);
     expect(t).toContain('--orca-cyan: #00e5ff;');
     expect(t).toContain('--font-text: "Archivo Variable"');
+    expect(t).toContain('--glass-fill:');
+    expect(t).toContain('--glass-blur:');
   });
 
   it('no colour literal outside tokens.css', () => {
-    for (const f of SRC.filter((f) => !f.endsWith('tokens.css')))
-      expect(read(f), f).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(\s*\d/);
+    for (const f of SRC.filter((f) => !f.endsWith('tokens.css'))) {
+      const scrubbed = read(f).replace(/href\s*[:=]\s*['"]#[^'"]+['"]/g, '');
+      expect(scrubbed, f).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(\s*\d/);
+    }
   });
 
-  it('no glass, no Plus Jakarta, no old token names, no transition: all', () => {
+  it('no Plus Jakarta, no legacy token names, no transition: all', () => {
     for (const f of SRC) {
       const s = read(f);
-      expect(s, f).not.toMatch(/backdrop-filter\s*:/);
       expect(s, f).not.toMatch(/Plus Jakarta/);
-      expect(s, f).not.toMatch(/var\(--(cyan|cyan-lift|cyan-deep|text|text-xlo|line|line-hi|glass-[a-z]+|r-[a-z]+|t-fast|t-base|t-slow|void-2|void-3)\)/);
+      expect(s, f).not.toMatch(/var\(--(cyan|cyan-lift|cyan-deep|text|text-xlo|line|line-hi|glass-sat|r-[a-z]+|t-fast|t-base|t-slow|void-2|void-3)\)/);
       expect(s, f).not.toMatch(/transition:\s*all/);
     }
   });

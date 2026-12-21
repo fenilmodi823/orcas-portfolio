@@ -1,14 +1,23 @@
 ---
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Footer from '@/components/Footer.astro';
+import Dock from '@/components/Dock.astro';
+import Plate from '@/components/Plate.astro';
 import PaperBlock from '@/components/PaperBlock.astro';
 import ResearchRow from '@/components/ResearchRow.astro';
 import { RESEARCH } from '@/data/research';
 
 const paperEntry = await getEntry('docs', 'paper');
 const { Content } = paperEntry ? await render(paperEntry) : { Content: null };
+
+const sections = [
+  { label: 'Headline paper', href: '#headline-paper' },
+  { label: 'Methodology', href: '#method-chain' },
+  { label: 'Supporting work', href: '#supporting' },
+  { label: 'Plate 01 · Contact', href: '#contact' },
+];
 
 const articleLd = {
   '@context': 'https://schema.org',
@@ -45,10 +54,12 @@ const articleLd = {
   description="Probabilistic space debris conjunction assessment, SGP4 propagation, covariance intersection, and orbital mechanics research by Fenil Modi."
   jsonLd={articleLd}
 >
+  <Background slot="background" />
   <Nav currentPath="/research" />
+  <Dock sections={sections} />
 
   <main id="top">
-    <section id="headline-paper" class="page-head wrap">
+    <section id="headline-paper" class="page-head wrap" data-sec="Headline paper">
       <h1>Research</h1>
       <p class="lead measure">
         The research behind ORCAS: how measuring the uncertainty in a satellite’s tracked position — not just its
@@ -59,7 +70,7 @@ const articleLd = {
     </section>
 
     {Content && (
-      <section id="method-chain" class="section wrap">
+      <section id="method-chain" class="section wrap" data-sec="Methodology">
         <h2>Abstract and methodology</h2>
         <div class="doc measure">
           <Content />
@@ -67,7 +78,7 @@ const articleLd = {
       </section>
     )}
 
-    <section id="supporting" class="section wrap">
+    <section id="supporting" class="section wrap" data-sec="Supporting work">
       <h2>Supporting reports and talks</h2>
       <ol class="research-list">
         {RESEARCH.map((row) => (
@@ -76,7 +87,7 @@ const articleLd = {
       </ol>
     </section>
 
-    <Footer />
+    <Plate />
   </main>
 </BaseLayout>
 

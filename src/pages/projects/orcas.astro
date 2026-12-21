@@ -1,9 +1,10 @@
 ---
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Background from '@/components/Background.astro';
 import Nav from '@/components/Nav.astro';
-import Contents from '@/components/Contents.astro';
-import Footer from '@/components/Footer.astro';
+import Dock from '@/components/Dock.astro';
+import Plate from '@/components/Plate.astro';
 import PhaseRail from '@/components/PhaseRail.astro';
 import SimulationPreview from '@/components/SimulationPreview.astro';
 
@@ -11,24 +12,24 @@ const orcasDoc = await getEntry('docs', 'orcas');
 const { Content } = orcasDoc ? await render(orcasDoc) : { Content: null };
 
 const sections = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'simulation', label: 'Simulation' },
-  { id: 'phases', label: 'Phase progress' },
-  { id: 'case-study', label: 'Case study' },
-  { id: 'contact', label: 'Contact' },
+  { label: 'Overview', href: '#overview' },
+  { label: 'Simulation', href: '#simulation' },
+  { label: 'Phase progress', href: '#phases' },
+  { label: 'Case study', href: '#case-study' },
+  { label: 'Plate 01 · Contact', href: '#contact' },
 ];
 ---
 
 <BaseLayout
   title="ORCAS — Orbital Risk & Conjunction Assessment System"
   description="Probabilistic space debris conjunction assessment, SGP4 propagation, and historical collision reconstruction by Fenil Modi."
-  contents
 >
+  <Background slot="background" />
   <Nav currentPath="/projects" />
-  <Contents sections={sections} />
+  <Dock sections={sections} />
 
   <main id="top">
-    <section id="overview" class="page-head wrap">
+    <section id="overview" class="page-head wrap" data-sec="Overview">
       <h1>ORCAS</h1>
       <p class="page-subtitle">Orbital Risk &amp; Conjunction Assessment System</p>
       <p class="lead measure">
@@ -45,18 +46,18 @@ const sections = [
       </a>
     </section>
 
-    <section id="simulation" class="section wrap">
+    <section id="simulation" class="section wrap" data-sec="Simulation">
       <h2>The public catalogue in 3D</h2>
       <SimulationPreview />
     </section>
 
-    <section id="phases" class="section wrap">
+    <section id="phases" class="section wrap" data-sec="Phase progress">
       <h2>Development progress</h2>
       <PhaseRail />
     </section>
 
     {Content && (
-      <section id="case-study" class="section wrap">
+      <section id="case-study" class="section wrap" data-sec="Case study">
         <h2>Case study and validation</h2>
         <div class="doc measure">
           <Content />
@@ -64,7 +65,7 @@ const sections = [
       </section>
     )}
 
-    <Footer />
+    <Plate />
   </main>
 </BaseLayout>
 

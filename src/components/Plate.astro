@@ -145,12 +145,11 @@ const year = new Date().getUTCFullYear();
     <!-- Interactive Dot Matrix ORCAS Footer Stage -->
     <div class="foot-big foot-matrix-stage" id="footMatrixStage" aria-label="Interactive ORCAS dot matrix logo">
       <canvas id="footMatrixCanvas" class="foot-matrix-canvas"></canvas>
-    </div>
-
-    <!-- Metadata line overlaid directly on the bottom part of the ORCAS wordmark -->
-    <div class="wrap foot-base num">
-      <span>© <span id="yr">{year}</span> Fenil Modi</span>
-      <span>Plate 01 · <span id="epochFoot">{new Date().toISOString().slice(0, 10)}</span> UTC</span>
+      <!-- Metadata line overlaid directly on the bottom part of the ORCAS wordmark -->
+      <div class="wrap foot-base num">
+        <span>© <span id="yr">{year}</span> Fenil Modi</span>
+        <span>Plate 01 · <span id="epochFoot">{new Date().toISOString().slice(0, 10)}</span> UTC</span>
+      </div>
     </div>
   </footer>
 </section>
@@ -509,7 +508,7 @@ const year = new Date().getUTCFullYear();
   .foot-matrix-stage {
     position: relative;
     width: 100%;
-    height: clamp(88px, 15.2vw, 220px);
+    height: clamp(58px, 15.2vw, 240px);
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -524,19 +523,20 @@ const year = new Date().getUTCFullYear();
   }
 
   .foot-base {
-    position: relative;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(10px, 1.6vw, 22px);
     z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-4);
     flex-wrap: wrap;
-    padding-top: var(--space-2);
-    padding-bottom: clamp(5rem, 9vh, 6.25rem);
-    margin-top: -2.4vw;
+    line-height: 1.4;
     font-size: 12px;
     letter-spacing: 0.06em;
-    color: var(--text-lo);
+    color: var(--text-mid);
     pointer-events: none;
   }
   .foot-base span {
@@ -547,17 +547,14 @@ const year = new Date().getUTCFullYear();
     .foot-rows {
       grid-template-columns: 1fr 1fr;
     }
-    .foot-base {
-      margin-top: -2vw;
-    }
   }
   @media (max-width: 34rem) {
     .foot-rows {
       grid-template-columns: 1fr;
     }
     .foot-base {
-      margin-top: 0;
-      font-size: 11px;
+      bottom: 8px;
+      font-size: 10.5px;
     }
   }
 </style>

@@ -1,0 +1,222 @@
+/* Floating section index dock — Liquid Glass & GPU-safe Grid disclosure (Design.md §14). */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-4) + var(--safe-b));
+  transform: translateX(-50%);
+  z-index: 95;
+  width: min(92vw, 520px);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform var(--motion-panel) var(--ease-quick),
+    background-color var(--dur-short) var(--ease-quick),
+    border-color var(--dur-short) var(--ease-quick),
+    box-shadow var(--dur-short) var(--ease-quick);
+}
+.dock.open {
+  background: var(--glass-fill-raised);
+}
+.dock:hover {
+  border-color: color-mix(in srgb, var(--orca-cyan) 34%, transparent);
+  box-shadow: var(--elev-3);
+}
+.dock.hide {
+  transform: translateX(-50%) translateY(150%);
+  pointer-events: none;
+}
+.dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px 11px 16px;
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-panel);
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  transition: background-color var(--dur-short) var(--ease-quick);
+}
+.dock.open .dock-bar {
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+.dock-bar:hover {
+  background: color-mix(in srgb, var(--text-hi) 4%, transparent);
+}
+.dock-bar:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.dock-mark {
+  width: 16px;
+  height: auto;
+  flex: none;
+  --orca-body: var(--orca-cyan);
+  --orca-mark: transparent;
+}
+.dock-now {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  overflow: hidden;
+}
+.dock-now .k {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-mid);
+  flex: none;
+}
+.dock-now .v {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-prog {
+  width: 56px;
+  height: 3px;
+  background: color-mix(in srgb, var(--text-hi) 16%, transparent);
+  border-radius: var(--radius-pill);
+  flex: none;
+  overflow: hidden;
+  position: relative;
+}
+.dock-prog i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--orca-cyan);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 6px var(--orca-cyan);
+  transition: transform 60ms linear;
+}
+.dock-chev {
+  width: 11px;
+  height: 8px;
+  flex: none;
+  color: var(--text-mid);
+  transition: transform var(--motion-panel) var(--ease-quick);
+}
+.dock.open .dock-chev {
+  transform: rotate(180deg);
+}
+.dock-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows var(--motion-panel) var(--ease-quick),
+    opacity var(--dur-short) var(--ease-quick);
+}
+.dock.open .dock-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+.dock-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.dock.open .dock-panel-inner {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.dock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+.dock-grid a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-short) var(--ease-quick),
+    border-color var(--dur-short) var(--ease-quick);
+}
+.dock-grid a:hover {
+  background: color-mix(in srgb, var(--text-hi) 6%, transparent);
+}
+.dock-grid a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.dock-grid a.on {
+  background: color-mix(in srgb, var(--orca-cyan) 10%, transparent);
+  border-color: color-mix(in srgb, var(--orca-cyan) 28%, transparent);
+}
+.dock-grid .n {
+  font-size: 11px;
+  color: var(--text-lo);
+  flex: none;
+  width: 18px;
+}
+.dock-grid a.on .n {
+  color: var(--orca-cyan);
+}
+.dock-grid .t {
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.dock-grid a:hover .t,
+.dock-grid a.on .t {
+  color: var(--text-hi);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 45rem) {
+  .dock {
+    width: calc(100vw - 24px);
+    bottom: calc(12px + var(--safe-b));
+  }
+}
+@media (max-width: 32.5rem) {
+  .dock-grid {
+    grid-template-columns: 1fr;
+  }
+  .dock-bar {
+    padding: 9px 12px;
+    gap: 10px;
+  }
+  .dock-prog {
+    width: 42px;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .dock,
+  .dock.open {
+    background: var(--glass-fill-solid);
+  }
+}

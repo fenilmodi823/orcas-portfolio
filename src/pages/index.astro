@@ -8,6 +8,7 @@ import Capture from '@/components/Capture.astro';
 import FigureRow from '@/components/FigureRow.astro';
 import SimulationPreview from '@/components/SimulationPreview.astro';
 import WorkIndex from '@/components/WorkIndex.astro';
+import Overlay from '@/components/Overlay.astro';
 import { LINKS } from '@/data/links';
 import { TIMELINE } from '@/data/timeline';
 import { FIGURES_2009, PROOFS } from '@/data/proofs';
@@ -48,7 +49,7 @@ const personLd = {
   '@type': 'Person',
   name: 'Fenil Miteshkumar Modi',
   url: 'https://orcas-portfolio.vercel.app',
-  sameAs: [LINKS.github, LINKS.linkedin, LINKS.x],
+  sameAs: [LINKS.github, LINKS.linkedin, LINKS.orcid, LINKS.x],
   email: 'fenilmmodi@gmail.com',
   jobTitle: 'Space Systems & Software Engineer',
 };
@@ -62,6 +63,7 @@ const personLd = {
   <Background slot="background" />
   <Nav currentPath="/" />
   <Dock sections={sections} />
+  <Overlay id="readme-overlay" />
 
   <main id="top">
     <section class="hero wrap" id="hero" data-sec="Top">

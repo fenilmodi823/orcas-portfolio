@@ -8,18 +8,20 @@ describe('kept through the redesign', () => {
     expect(readPage(route)).toContain('<html lang="en"');
   });
 
-  it('keeps every outbound link the site had', () => {
+  it('keeps every canonical outbound link and excludes Instagram', () => {
     const all = ROUTES.flatMap((r) => links(readPage(r)));
     for (const href of [
       'https://orcas-simulation.vercel.app/',
       'https://github.com/fenilmodi823',
       'https://www.linkedin.com/in/fenilmodi823/',
+      'https://orcid.org/0009-0006-3359-8792',
       'mailto:fenilmmodi@gmail.com',
       'https://doi.org/10.1109/ICSSIT69151.2026.11656410',
+      'https://github.com/fenilmodi823/diablex',
       'https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption',
-      'https://github.com/fenilmodi823/diablex-core',
-      'https://github.com/fenilmodi823/University',
+      'https://github.com/fenilmodi823/Space-Science',
     ]) expect(all, href).toContain(href);
+    expect(all.join(' ')).not.toContain('instagram.com');
   });
 
   it('keeps #contact and the email link on every page', () => {

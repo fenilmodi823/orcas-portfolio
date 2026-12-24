@@ -1,0 +1,157 @@
+/* Liquid Glass modal overlay for in-app README and document previews. */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+}
+.ov.open {
+  display: block;
+}
+.ov-scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--void) 70%, transparent);
+  opacity: 0;
+  transition: opacity var(--motion-panel) ease-out;
+}
+.ov.in .ov-scrim {
+  opacity: 1;
+}
+.ov-panel {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 68rem);
+  height: min(94svh, 62rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-fill-raised);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--motion-panel) ease-out, transform var(--motion-panel) ease-out;
+}
+.ov.in .ov-panel {
+  opacity: 1;
+  transform: none;
+}
+.ov-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  flex: none;
+}
+.ov-kind {
+  color: var(--orca-cyan);
+  flex: none;
+}
+.ov-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  color: var(--text-hi);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+.ov-gh {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  min-height: 32px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-fill);
+  color: var(--orca-cyan);
+  font: 600 13px/1 var(--font-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--dur-short) var(--ease-quick),
+    border-color var(--dur-short) var(--ease-quick),
+    background-color var(--dur-short) var(--ease-quick);
+}
+.ov-gh[hidden] {
+  display: none;
+}
+.ov-gh:hover {
+  color: var(--orca-glow);
+  border-color: color-mix(in srgb, var(--orca-cyan) 45%, transparent);
+  background: var(--glass-fill-raised);
+}
+.ov-gh:focus-visible,
+.ov-x:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.ov-x {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: color var(--dur-short) ease-out, border-color var(--dur-short) ease-out;
+}
+.ov-x:hover {
+  color: var(--text-hi);
+  border-color: var(--text-lo);
+}
+.ov-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.25rem, 3.4vw, 3rem);
+}
+.ov-body:focus {
+  outline: none;
+}
+.ov-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-cell);
+  background: var(--abyss);
+}
+.ov-state p {
+  margin: 0;
+  color: var(--text-mid);
+}
+.ov-state a {
+  width: fit-content;
+}
+@media (max-width: 47.99rem) {
+  .ov-panel {
+    width: 100%;
+    height: 100svh;
+    border-radius: 0;
+    border: 0;
+  }
+  .ov-top {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-2);
+  }
+  .ov-kind {
+    display: none;
+  }
+  .ov-body {
+    padding: var(--space-5) var(--space-4);
+  }
+}

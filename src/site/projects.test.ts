@@ -5,10 +5,19 @@ import { SKILLS } from '../data/skills';
 const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 describe('/projects (spec §6.3, §6.6, §9.1 #6)', () => {
-  it('is an index list with ORCAS first', () => {
+  it('is an index list with exact 4 Selected Work cards: ORCAS, Diablex, Quantum-Enhanced AES, Space-Science', () => {
     const idx = readPage('/projects').match(/<ol class="work-index"[\s\S]*?<\/ol>/)![0];
-    expect(idx.indexOf('/projects/orcas')).toBeGreaterThan(-1);
-    expect(idx.indexOf('/projects/orcas')).toBeLessThan(idx.indexOf('Quantum'));
+    const iOrcas = idx.indexOf('/projects/orcas');
+    const iDiablex = idx.indexOf('https://github.com/fenilmodi823/diablex');
+    const iQuantum = idx.indexOf('https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption');
+    const iSpace = idx.indexOf('https://github.com/fenilmodi823/Space-Science');
+    expect(iOrcas).toBeGreaterThan(-1);
+    expect(iOrcas).toBeLessThan(iDiablex);
+    expect(iDiablex).toBeLessThan(iQuantum);
+    expect(iQuantum).toBeLessThan(iSpace);
+    expect(idx).not.toContain('orcas-portfolio');
+    expect(idx).not.toContain('University');
+    expect(idx).toContain('data-repo-name="orcas"');
   });
 
   it('skills carry no scores, dots or bars', () => {

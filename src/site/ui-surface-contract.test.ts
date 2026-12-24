@@ -224,9 +224,13 @@ describe('cross-site UI surface contract (Design.md & Rules.md)', () => {
         'styles/home.css',
         'styles/nav.css',
         'styles/dock.css',
+        'styles/overlay.css',
+        'styles/work-index.css',
         'styles/simulation-preview.css',
         'components/Nav.astro',
         'components/Dock.astro',
+        'components/Overlay.astro',
+        'components/WorkIndex.astro',
         'components/SimulationPreview.astro',
       ];
       const violations: string[] = [];

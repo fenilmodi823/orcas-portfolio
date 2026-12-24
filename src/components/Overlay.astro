@@ -1,4 +1,6 @@
 ---
+import '@/styles/overlay.css';
+
 interface Props {
   id?: string;
 }
@@ -12,6 +14,16 @@ const { id = 'readme-overlay' } = Astro.props;
     <div class="ov-top">
       <h2 class="ov-title" id="ovTitle">Repository preview</h2>
       <span class="ov-kind label" id="ovKind">README</span>
+      <a
+        class="ov-gh tap"
+        id="ovGhLink"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        View on GitHub ↗
+      </a>
       <button type="button" class="ov-x tap" data-close aria-label="Close dialog">
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -22,53 +34,6 @@ const { id = 'readme-overlay' } = Astro.props;
     <div class="ov-body" id="ovBody" tabindex="-1"></div>
   </div>
 </div>
-
-<style>
-  .ov { position: fixed; inset: 0; z-index: 120; display: none; }
-  .ov.open { display: block; }
-  .ov-scrim {
-    position: absolute; inset: 0;
-    background: color-mix(in srgb, var(--void) 70%, transparent);
-    opacity: 0; transition: opacity var(--motion-panel) ease-out;
-  }
-  .ov.in .ov-scrim { opacity: 1; }
-  .ov-panel {
-    position: absolute; inset: 0; margin: auto;
-    width: min(96vw, 68rem); height: min(94svh, 62rem);
-    display: flex; flex-direction: column;
-    background: var(--glass-fill-raised);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    border: 1px solid var(--glass-edge); border-radius: var(--radius-panel);
-    box-shadow: var(--glass-shadow);
-    overflow: hidden; opacity: 0; transform: translateY(16px);
-    transition: opacity var(--motion-panel) ease-out, transform var(--motion-panel) ease-out;
-  }
-  .ov.in .ov-panel { opacity: 1; transform: none; }
-  .ov-top {
-    display: flex; align-items: center; gap: var(--space-4);
-    padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--rule); flex: none;
-  }
-  .ov-kind { color: var(--orca-cyan); flex: none; }
-  .ov-title {
-    flex: 1; min-width: 0; font-size: 16px; color: var(--text-hi); font-weight: 600;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;
-  }
-  .ov-x {
-    width: 34px; height: 34px; flex: none; justify-content: center;
-    border-radius: var(--radius-control); border: 1px solid var(--rule);
-    background: transparent; color: var(--text-mid); cursor: pointer;
-    transition: color var(--dur-short) ease-out, border-color var(--dur-short) ease-out;
-  }
-  .ov-x:hover { color: var(--text-hi); border-color: var(--text-lo); }
-  .ov-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: clamp(1.25rem, 3.4vw, 3rem); }
-  .ov-body:focus { outline: none; }
-  @media (max-width: 47.99rem) {
-    .ov-panel { width: 100%; height: 100svh; border-radius: 0; border: 0; }
-    .ov-top { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
-    .ov-body { padding: var(--space-5) var(--space-4); }
-  }
-</style>
 
 <script>
   import { esc, renderMarkdown } from '@/lib/markdown';
@@ -85,9 +50,13 @@ const { id = 'readme-overlay' } = Astro.props;
   let body: HTMLElement | null = null;
   let title: HTMLElement | null = null;
   let kind: HTMLElement | null = null;
+  let ghLink: HTMLAnchorElement | null = null;
   let lastFocus: HTMLElement | null = null;
   let isOpen = false;
   let closeTimer: number | undefined;
+  let activeRequest = 0;
+
+  const readmeCache = new Map<string, string>();
 
   function trap(e: KeyboardEvent) {
     if (!isOpen) return;
@@ -98,7 +67,7 @@ const { id = 'readme-overlay' } = Astro.props;
     }
     if (e.key !== 'Tab' || !el) return;
     const focusable = Array.from(
-      el.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      el.querySelectorAll<HTMLElement>('a[href]:not([hidden]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
     ).filter((n) => n.offsetParent !== null);
     if (!focusable.length) return;
     const first = focusable[0];
@@ -112,7 +81,7 @@ const { id = 'readme-overlay' } = Astro.props;
     }
   }
 
-  function show(k: string, t: string, html: string) {
+  function show(k: string, t: string, html: string, githubHref?: string) {
     if (!el || !body || !title || !kind) return;
     if (closeTimer !== undefined) {
       clearTimeout(closeTimer);
@@ -121,6 +90,15 @@ const { id = 'readme-overlay' } = Astro.props;
     lastFocus = document.activeElement as HTMLElement;
     kind.textContent = k;
     title.textContent = t;
+    if (ghLink) {
+      if (githubHref) {
+        ghLink.href = githubHref;
+        ghLink.hidden = false;
+      } else {
+        ghLink.href = '#';
+        ghLink.hidden = true;
+      }
+    }
     body.innerHTML = html;
     body.scrollTop = 0;
     el.hidden = false;
@@ -137,6 +115,7 @@ const { id = 'readme-overlay' } = Astro.props;
   }
 
   function resetImmediate() {
+    activeRequest++;
     if (closeTimer !== undefined) {
       clearTimeout(closeTimer);
       closeTimer = undefined;
@@ -155,6 +134,7 @@ const { id = 'readme-overlay' } = Astro.props;
 
   function close() {
     if (!isOpen) return;
+    activeRequest++;
     isOpen = false;
     window.removeEventListener('keydown', trap, true);
     document.body.style.overflow = '';
@@ -180,25 +160,47 @@ const { id = 'readme-overlay' } = Astro.props;
   };
 
   window.openReadmeOverlay = async (repoName: string, repoUrl: string) => {
-    show('README', repoName, '<p class="label">Fetching README from GitHub…</p>');
+    const reqId = ++activeRequest;
+    const cleanUrl = repoUrl.replace(/\/+$/, '');
+    const rawBaseUrl = `${cleanUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/HEAD/`;
+    const repoBlobUrl = `${cleanUrl}/blob/HEAD/`;
+    const rawReadmeUrl = `${rawBaseUrl}README.md`;
+
+    const cached = readmeCache.get(rawReadmeUrl);
+    if (cached !== undefined) {
+      show(
+        'README',
+        repoName,
+        `<article class="doc">${renderMarkdown(cached, { rawBaseUrl, repoBlobUrl })}</article>`,
+        cleanUrl,
+      );
+      return;
+    }
+
+    show(
+      'README',
+      repoName,
+      `<div class="ov-state" role="status"><p class="label">Loading README from GitHub…</p><p>Fetching latest documentation for <strong>${esc(repoName)}</strong>.</p></div>`,
+      cleanUrl,
+    );
+
     try {
-      const rawUrl = `${repoUrl.replace('github.com', 'raw.githubusercontent.com')}/HEAD/README.md`;
-      const res = await fetch(rawUrl);
-      if (!res.ok) throw new Error('Not found');
+      const res = await fetch(rawReadmeUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
-      if (body) {
-        body.innerHTML = `<article class="doc">${renderMarkdown(text)}</article>`;
-        body.scrollTop = 0;
-      }
+      readmeCache.set(rawReadmeUrl, text);
+      if (reqId !== activeRequest || !body) return;
+      body.innerHTML = `<article class="doc">${renderMarkdown(text, { rawBaseUrl, repoBlobUrl })}</article>`;
+      body.scrollTop = 0;
     } catch {
-      if (body) {
-        body.innerHTML = `
-          <div>
-            <p class="label">Could not load live README from GitHub.</p>
-            <p><a href="${esc(repoUrl)}" target="_blank" rel="noopener">View ${esc(repoName)} on GitHub</a></p>
-          </div>
-        `;
-      }
+      if (reqId !== activeRequest || !body) return;
+      body.innerHTML = `
+        <div class="ov-state" role="alert">
+          <p class="label">Live README unavailable</p>
+          <p>Could not fetch <code>README.md</code> from GitHub right now (offline, missing file, or rate-limited).</p>
+          <a class="btn btn-primary" href="${esc(cleanUrl)}" target="_blank" rel="noopener noreferrer">View ${esc(repoName)} on GitHub ↗</a>
+        </div>
+      `;
     }
   };
 
@@ -207,6 +209,7 @@ const { id = 'readme-overlay' } = Astro.props;
     body = document.getElementById('ovBody');
     title = document.getElementById('ovTitle');
     kind = document.getElementById('ovKind');
+    ghLink = document.getElementById('ovGhLink') as HTMLAnchorElement | null;
     if (el) {
       el.querySelectorAll('[data-close]').forEach((btn) => {
         btn.removeEventListener('click', close);

@@ -50,12 +50,21 @@ describe('home', () => {
     expect(s).toMatch(/[\d,]+ objects screened in the run completed \d{1,2} [A-Z][a-z]+ 20\d\d/);
   });
 
-  it('rest of the work is an index list linking out', () => {
-    const idx = home().match(/<ol class="work-index"[\s\S]*?<\/ol>/)![0];
-    expect(links(idx)).toEqual(expect.arrayContaining([
+  it('rest of the work lists Diablex, Quantum-Enhanced AES, and Space-Science wired to the in-app README overlay', () => {
+    const page = home();
+    expect(page).toMatch(/id="readme-overlay"/);
+    expect(page).toMatch(/id="ovGhLink"/);
+    const idx = page.match(/<ol class="work-index"[\s\S]*?<\/ol>/)![0];
+    expect(links(idx)).toEqual([
+      'https://github.com/fenilmodi823/diablex',
       'https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption',
-      'https://github.com/fenilmodi823/diablex-core',
-      'https://github.com/fenilmodi823/University',
-    ]));
+      'https://github.com/fenilmodi823/Space-Science',
+    ]);
+    expect(idx).toContain('data-readme-repo="diablex"');
+    expect(idx).toContain('data-readme-repo="Quantum-Enhanced-AES-Encryption"');
+    expect(idx).toContain('data-readme-repo="Space-Science"');
+    expect(idx).not.toContain('University');
+    expect(page).not.toContain('instagram.com');
+    expect(page).toContain('https://orcid.org/0009-0006-3359-8792');
   });
 });

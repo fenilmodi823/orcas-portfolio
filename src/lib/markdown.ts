@@ -1,16 +1,39 @@
 /**
- * Sanitizing markdown renderer for untrusted third-party content (GitHub READMEs).
+ * Sanitizing GitHub-Flavored Markdown renderer for untrusted third-party content (GitHub READMEs).
  *
  * Algorithm (per design spec §16):
- *   fence-lift → full-escape → renderer-only-tags → URL allowlist → rel=noopener
- *
- * Ported from fenil-modi-portfolio.html md(src) function.
+ *   fence-lift → full-escape → renderer-only-tags → URL allowlist + relative repo rewriting → rel=noopener
  */
 
+import { highlightCode } from './highlight';
+
+export interface MarkdownOptions {
+  /** Base raw URL for rewriting relative image paths (e.g. `https://raw.githubusercontent.com/user/repo/HEAD/`). */
+  rawBaseUrl?: string;
+  /** Base GitHub blob URL for rewriting relative file links (e.g. `https://github.com/user/repo/blob/HEAD/`). */
+  repoBlobUrl?: string;
+}
+
 const SAFE_URL_RE = /^(https?:|mailto:|#|\/)/i;
+const HAS_SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
 
 function safeUrl(u: string): string {
   return SAFE_URL_RE.test(String(u).trim()) ? String(u).trim() : '#';
+}
+
+function joinBase(base: string, rel: string): string {
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanRel = rel.replace(/^\.\/+/, '').replace(/^\/+/, '');
+  return `${cleanBase}${cleanRel}`;
+}
+
+function resolveUrl(u: string, base?: string): string {
+  const trimmed = String(u).trim();
+  if (!trimmed) return '#';
+  if (SAFE_URL_RE.test(trimmed)) return trimmed;
+  if (HAS_SCHEME_RE.test(trimmed)) return '#';
+  if (base) return safeUrl(joinBase(base, trimmed));
+  return '#';
 }
 
 export function esc(s: string): string {
@@ -29,31 +52,42 @@ function scrub(s: string): string {
     .replace(/data\s*:[^,\s]*/gi, '');
 }
 
-function inline(t: string): string {
+function inline(t: string, opts: MarkdownOptions): string {
   return t
     .replace(/`([^`]+)`/g, (_m, c: string) => '<code>' + c + '</code>')
     .replace(
       /!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,
       (_m, a: string, u: string) =>
-        '<img alt="' + a + '" src="' + safeUrl(u) + '" loading="lazy">',
+        '<img alt="' + a + '" src="' + resolveUrl(u, opts.rawBaseUrl) + '" loading="lazy">',
     )
     .replace(
       /\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g,
       (_m, a: string, u: string) =>
-        '<a href="' + safeUrl(u) + '" target="_blank" rel="noopener noreferrer">' + a + '</a>',
+        '<a href="' +
+        resolveUrl(u, opts.repoBlobUrl) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        a +
+        '</a>',
     )
+    .replace(/&lt;(https?:\/\/[^&\s]+)&gt;/g, (_m, u: string) => {
+      const clean = safeUrl(u);
+      return '<a href="' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + '</a>';
+    })
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*([^*\n]+)\*/g, '$1<em>$2</em>')
     .replace(/(^|\s)_([^_\n]+)_/g, '$1<em>$2</em>');
 }
 
-export function renderMarkdown(src: string): string {
+export function renderMarkdown(src: string, opts: MarkdownOptions = {}): string {
   const blocks: string[] = [];
   let s = String(src || '').replace(/\r\n?/g, '\n');
 
   // pull fenced code out before anything else touches it
-  s = s.replace(/```[\w-]*\n([\s\S]*?)```/g, (_m, code: string) => {
-    blocks.push('<pre><code>' + esc(code.replace(/\n$/, '')) + '</code></pre>');
+  s = s.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_m, lang: string, code: string) => {
+    const trimmed = code.replace(/\n$/, '');
+    const highlighted = highlightCode(esc(trimmed), lang);
+    const cls = lang ? ` class="lang-${esc(lang.toLowerCase())}"` : '';
+    blocks.push(`<pre><code${cls}>${highlighted}</code></pre>`);
     return '\0B' + (blocks.length - 1) + '\0';
   });
 
@@ -66,7 +100,7 @@ export function renderMarkdown(src: string): string {
 
   const flushPara = (buf: string[]) => {
     if (buf.length) {
-      out.push('<p>' + inline(buf.join(' ')) + '</p>');
+      out.push('<p>' + inline(buf.join(' '), opts) + '</p>');
       buf.length = 0;
     }
   };
@@ -93,7 +127,7 @@ export function renderMarkdown(src: string): string {
     if (h) {
       flushPara(para);
       const n = h[1].length;
-      out.push('<h' + n + '>' + inline(h[2]) + '</h' + n + '>');
+      out.push('<h' + n + '>' + inline(h[2], opts) + '</h' + n + '>');
       i++;
       continue;
     }
@@ -121,7 +155,7 @@ export function renderMarkdown(src: string): string {
       let t =
         '<table><thead><tr>' +
         cells(L)
-          .map((c) => '<th>' + inline(c) + '</th>')
+          .map((c) => '<th>' + inline(c, opts) + '</th>')
           .join('') +
         '</tr></thead><tbody>';
       i += 2;
@@ -129,7 +163,7 @@ export function renderMarkdown(src: string): string {
         t +=
           '<tr>' +
           cells(lines[i])
-            .map((c) => '<td>' + inline(c) + '</td>')
+            .map((c) => '<td>' + inline(c, opts) + '</td>')
             .join('') +
           '</tr>';
         i++;
@@ -145,7 +179,7 @@ export function renderMarkdown(src: string): string {
         buf.push(lines[i].replace(/^\s*&gt;\s?/, ''));
         i++;
       }
-      out.push('<blockquote><p>' + inline(buf.join(' ')) + '</p></blockquote>');
+      out.push('<blockquote><p>' + inline(buf.join(' '), opts) + '</p></blockquote>');
       continue;
     }
 
@@ -159,7 +193,6 @@ export function renderMarkdown(src: string): string {
       while (i < lines.length && re.test(lines[i])) {
         let txt = lines[i].replace(re, '');
         i++;
-        // fold continuation lines into the same item
         while (
           i < lines.length &&
           !/^\s*$/.test(lines[i]) &&
@@ -171,7 +204,7 @@ export function renderMarkdown(src: string): string {
           txt += ' ' + lines[i].trim();
           i++;
         }
-        items.push('<li>' + inline(txt) + '</li>');
+        items.push('<li>' + inline(txt, opts) + '</li>');
       }
       out.push(
         (ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'),
@@ -184,6 +217,5 @@ export function renderMarkdown(src: string): string {
   }
   flushPara(para);
 
-  // restore any code blocks that ended up inside a paragraph
   return out.join('\n').replace(/\0B(\d+)\0/g, (_m, n: string) => blocks[+n]);
 }

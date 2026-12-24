@@ -13,13 +13,13 @@ export interface GithubFetchResult {
   source: 'live' | 'offline-snapshot';
 }
 
-// Snapshot taken 2026-08-19 from https://api.github.com/users/fenilmodi823/repos
+// Snapshot synced 2026-12-24 against https://api.github.com/users/fenilmodi823/repos
 export const OFFLINE_SNAPSHOT: RepoSummary[] = [
-  { name: 'orcas', description: 'Probabilistic conjunction assessment for orbital debris.', language: 'Python', stars: 0, forks: 1, pushedAt: '2026-08-15T08:16:20Z', url: 'https://github.com/fenilmodi823/orcas' },
-  { name: 'diablex-core', description: null, language: 'JavaScript', stars: 0, forks: 0, pushedAt: '2026-02-17T16:39:16Z', url: 'https://github.com/fenilmodi823/diablex-core' },
-  { name: 'Quantum-Enhanced-AES-Encryption', description: null, language: 'Python', stars: 0, forks: 0, pushedAt: '2025-12-06T16:19:43Z', url: 'https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption' },
-  { name: 'Space-Science', description: 'Learning Space Science with Python', language: 'Jupyter Notebook', stars: 0, forks: 0, pushedAt: '2025-09-05T17:29:06Z', url: 'https://github.com/fenilmodi823/Space-Science' },
-  { name: 'Projects', description: 'Freelance Projects in my free time', language: 'Jupyter Notebook', stars: 0, forks: 0, pushedAt: '2025-05-11T10:29:01Z', url: 'https://github.com/fenilmodi823/Projects' },
+  { name: 'orcas', description: 'Probabilistic conjunction assessment and real-time 3D orbital simulation.', language: 'TypeScript', stars: 0, forks: 1, pushedAt: '2026-12-24T06:45:00Z', url: 'https://github.com/fenilmodi823/orcas' },
+  { name: 'diablex', description: 'Real-time continuous glucose monitoring (CGM) clinical dashboard prototype with Socket.io and SQLite.', language: 'JavaScript', stars: 0, forks: 0, pushedAt: '2026-02-17T16:39:16Z', url: 'https://github.com/fenilmodi823/diablex' },
+  { name: 'Quantum-Enhanced-AES-Encryption', description: 'AES-CBC encryption keyed by Qiskit Aer quantum random-walk bitstrings with avalanche and chi-square evaluation.', language: 'Python', stars: 0, forks: 0, pushedAt: '2025-12-06T16:19:43Z', url: 'https://github.com/fenilmodi823/Quantum-Enhanced-AES-Encryption' },
+  { name: 'Space-Science', description: 'Orbital mechanics notebooks with NASA SPICE kernels and early ISS tracker prototypes.', language: 'Jupyter Notebook', stars: 0, forks: 0, pushedAt: '2025-09-05T17:29:06Z', url: 'https://github.com/fenilmodi823/Space-Science' },
+  { name: 'orcas-portfolio', description: 'Personal portfolio and ORCAS case study built with Astro 7.', language: 'Astro', stars: 0, forks: 0, pushedAt: '2026-12-24T06:44:00Z', url: 'https://github.com/fenilmodi823/orcas-portfolio' },
 ];
 
 interface GithubApiRepo {

@@ -10,6 +10,20 @@
 .doc strong { color: var(--text-hi); font-weight: 600; }
 .doc a { color: var(--orca-cyan); text-decoration: underline; }
 .doc a:hover { color: var(--orca-glow); }
+.doc img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-cell);
+  border: 1px solid var(--rule);
+  margin: var(--space-2) 0;
+}
+.doc p > a > img {
+  display: inline-block;
+  vertical-align: middle;
+  border: 0;
+  border-radius: var(--radius-control);
+  margin: 0 var(--space-1) var(--space-1) 0;
+}
 .doc code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -28,6 +42,10 @@
   margin: 0 0 var(--space-5);
 }
 .doc pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.6; color: var(--text-mid); }
+.doc .tok-cm { color: var(--text-lo); font-style: italic; }
+.doc .tok-str { color: var(--meo); }
+.doc .tok-kw { color: var(--orca-cyan); }
+.doc .tok-num { color: var(--geo); }
 .doc blockquote {
   margin: 0 0 var(--space-5);
   padding: var(--space-1) 0 var(--space-1) var(--space-4);

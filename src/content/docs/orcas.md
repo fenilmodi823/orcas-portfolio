@@ -59,12 +59,16 @@ route or screen uses its output today.
 ### Rendering
 
 The prototype rendered a GMST-synced rotating Earth with a ten-thousand-fragment
-`THREE.InstancedMesh` Kessler-debris swarm and volumetric density heatmaps. The rebuild's
-React-Three-Fiber renderer draws the whole public catalogue as GPU points, with picking,
-orbit paths, and the Earth, Sun and Moon on the simulation clock, checked against JPL
-DE421; the synthetic debris swarm is a roadmap item below. Measured once, on
-2026-09-14 in the scene's debug view, at roughly 16,500 tracked objects and before debris
-was added, a frame took about 7.5 ms of JavaScript and 1.7 ms of GPU time.
+`THREE.InstancedMesh` Kessler-debris swarm and volumetric density heatmaps. The live
+React-Three-Fiber renderer draws the full 33,100+ public catalogue as GPU points
+alongside volumetric crowding heatmaps, 44 NASA 3D models with 3-axis LVLH and JWST
+sunshield attitude plus 4 procedural deep-space mission-class silhouettes, an Earth
+shader with ocean sun-glint, cloud shadows, and solar eclipses (Sun and Moon checked
+against JPL DE421), 3D reference grids, the NASA Eyes Distance and 1:1 Compare Size
+toolbox, a polar sky-dome pass finder, and curvature-adaptive deep-space trajectories;
+the synthetic Kessler breakup debris swarm remains a roadmap item below. Measured once,
+on 2026-09-14 in the scene's debug view, at roughly 16,500 tracked objects and before
+debris was added, a frame took about 7.5 ms of JavaScript and 1.7 ms of GPU time.
 
 ## The validation
 
@@ -102,19 +106,20 @@ implementation, matching it on 12 of 12 published benchmark cases.
 ## Status and scope
 
 **Done:** SGP4 propagation engine, covariance/conjunction pipeline, catalogue-wide
-conjunction screening with a labelled maximum P_c, a close-approach warning, OMM
-ingestion with legacy TLE adapter, the planets and their major moons, and a golden-file
-test of the 2009 Iridium 33 / Cosmos 2251 historical reconstruction. The object
+conjunction screening with a labelled maximum P_c, 3D miss-vector and 2D B-plane
+encounter cross-section, What-If Δv avoidance sandbox, OMM ingestion with automated
+daily `03:00 UTC` GitHub Actions screening and static deployment, 44 NASA 3D models plus
+procedural deep-space classes, operational constellation explorer, polar sky-dome pass
+finder, 12-stop guided tours, planets, 19 major moons, 25 spacecraft beyond Earth orbit,
+and the 2009 Iridium 33 / Cosmos 2251 historical reconstruction golden test. The object
 classifier was built and is retired (above).
 
-**Roadmap:** the Kessler debris swarm, scheduled ingestion and screening, 3D models of
-satellites and spacecraft, and the galactic scale. The 25 spacecraft beyond Earth orbit
-joined the Solar System view in November 2026.
+**Roadmap:** synthetic Kessler breakup debris swarm and galactic scale.
 
 **Honest scope note:** the simulation on this page is the real application, published
-as a static site: the public catalogue and the latest screening run, baked and refreshed
-by hand, so its data is as old as the element-set epoch it shows. The backend and its
-database run locally.
+as a static site refreshed daily at `03:00 UTC` by GitHub Actions (Space-Track GP +
+SATCAT + 72 h screening), so its data matches the element-set epoch shown on screen;
+the backend and database run locally.
 
 ## Reproducibility
 

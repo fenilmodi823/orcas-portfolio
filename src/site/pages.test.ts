@@ -48,9 +48,14 @@ describe('the other pages', () => {
     expect(s).not.toMatch(/sole author/i);
   });
 
-  it('phases are current', () => {
-    expect(strip(readPage('/projects/orcas'))).toContain('spacecraft beyond Earth orbit');
-    expect(strip(readPage('/projects/orcas'))).not.toContain('Spacecraft are next');
+  it('phases are current and no longer claim 3D models or scheduled refresh are unbuilt', () => {
+    const text = strip(readPage('/projects/orcas'));
+    expect(text).toContain('spacecraft beyond Earth orbit');
+    expect(text).toContain('44 NASA 3D models');
+    expect(text).toContain('03:00 UTC');
+    expect(text).not.toContain('Spacecraft are next');
+    expect(text).not.toContain('3D model pipeline is not started');
+    expect(text).not.toContain('Still to come: 3D satellite models');
   });
 
   it('404: one line and two links', () => {
